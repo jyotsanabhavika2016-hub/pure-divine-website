@@ -7,13 +7,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "dev": "node scripts/build.mjs && node server.mjs",
+    "build": "node scripts/generate-blog.mjs && node scripts/build.mjs",
+    "dev": "npm run build && node server.mjs",
     "start": "node server.mjs",
     "check": "node scripts/check.mjs",
     "blog-admin": "node scripts/blog-admin.mjs"
   },
   "dependencies": {
-    "lucide-static": "^1.88.0"
+    "lucide-static": "^1.88.0",
+    "marked": "^18.4.0"
   }
 }

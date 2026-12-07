@@ -113,6 +113,10 @@ for(const file of files){if(!file.endsWith('.html'))continue;
   for(const include of includes){html=html.replace(include[0],await fs.readFile(path.join(source,'partials',include[1]),'utf8'))}
   const relative=path.relative(path.join(source,'pages'),file);
   const route='/'+relative.split(path.sep).join('/').replace(/index\.html$/,'');
+  // Retire the old post and archive pages while preserving their existing URLs.
+  if(/<body\b[^>]*\bsingle-post\b/i.test(html)||/^\/(?:author|category)\//.test(route)||route.startsWith('/blog/page/')){
+    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal – Pure Divine Energy</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://puredivineenergy.com/blog/"><meta http-equiv="refresh" content="0; url=/blog/"></head><body><p>This article has been retired. <a href="/blog/">Visit the journal</a>.</p></body></html>';
+  }
   // Normalize existing same-site canonical URLs without changing their target path.
   html=html.replace(/<link\b[^>]*>/gi,tag=>{
     if(!/\brel\s*=\s*["']canonical["']/i.test(tag))return tag;
