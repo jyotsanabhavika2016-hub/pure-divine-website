@@ -1,4 +1,65 @@
 /** Browser-only navigation, focus management and form demonstrations. */
+// Enhance the homepage catalogue while keeping all course cards available without JavaScript.
+const courseGrid=document.querySelector('.pde-home-main #courses-list .pde-courses-grid');
+if(courseGrid){
+  const cards=[...courseGrid.querySelectorAll(':scope > .pde-course-card')];
+  if(cards.length){
+    const nav=document.createElement('nav');
+    nav.className='pde-course-selector';
+    nav.setAttribute('aria-label','Choose a course');
+    const intro=document.createElement('p'); intro.className='pde-course-selector-title'; intro.textContent='Explore your path'; nav.append(intro);
+    const buttons=cards.map((card,index)=>{
+      const button=document.createElement('button'); button.type='button'; button.className='pde-course-selector-item';
+      const number=document.createElement('span'); number.className='pde-course-selector-number'; number.textContent=String(index+1).padStart(2,'0');
+      const label=document.createElement('span'); label.className='pde-course-selector-label';
+      const level=document.createElement('small'); level.textContent=card.querySelector('.pde-course-level')?.textContent||'Course';
+      const name=document.createElement('strong'); name.textContent=card.querySelector('h3')?.textContent||'Course';
+      label.append(level,name); button.append(number,label); nav.append(button);
+      card.id=`home-course-${index+1}`; button.setAttribute('aria-controls',card.id);
+      const link=card.querySelector('.pde-card-actions a');
+      if(link){link.href=link.getAttribute('href').replace('/learn/checkout/','/learn/package/');link.removeAttribute('target');link.removeAttribute('rel')}
+      return button;
+    });
+    const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const animateCard=card=>{
+      if(reduceMotion.matches||!card.animate)return;
+      card.querySelectorAll('h3,p,ul,.pde-card-actions').forEach((part,i)=>{
+        part.getAnimations().forEach(animation=>animation.cancel());
+        part.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:420,delay:i*60,easing:'ease-out'});
+      });
+    };
+    let currentIndex=-1;
+    const select=(index,animate=false)=>{if(index===currentIndex)return;currentIndex=index;buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));if(animate)animateCard(cards[index])};
+    buttons.forEach((button,index)=>button.addEventListener('click',()=>{cards[index].scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth',block:'start'})}));
+    courseGrid.before(nav); courseGrid.parentElement.classList.add('pde-course-selector-ready'); select(0);
+    let scrollQueued=false;
+    let courseVisible=!('IntersectionObserver' in window);
+    if('IntersectionObserver' in window){new IntersectionObserver(entries=>{courseVisible=entries[0].isIntersecting;if(courseVisible)requestAnimationFrame(updateCourseOnScroll)},{rootMargin:'100px'}).observe(courseGrid)}
+    const updateCourseOnScroll=()=>{scrollQueued=false;const section=courseGrid.getBoundingClientRect();if(section.bottom<0||section.top>window.innerHeight)return;const marker=Math.min(window.innerHeight*.45,260);let index=0;cards.forEach((card,i)=>{if(card.getBoundingClientRect().top<=marker)index=i});select(index)};
+    window.addEventListener('scroll',()=>{if(courseVisible&&!scrollQueued){scrollQueued=true;requestAnimationFrame(updateCourseOnScroll)}},{passive:true});
+    window.addEventListener('resize',()=>requestAnimationFrame(updateCourseOnScroll));
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting&&!reduceMotion.matches)animateCard(entry.target)}},{threshold:.15});
+      cards.forEach(card=>observer.observe(card));
+    }
+  }
+}
+// Animate the promise cards when they enter the viewport, without hiding content if scripts fail.
+const promiseGrid=document.querySelector('.pde-hero-promise-grid');
+if(promiseGrid&&'IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const promiseObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries)promiseGrid.classList.toggle('pde-promise-in-view',entry.isIntersecting);
+  },{threshold:.2});
+  promiseObserver.observe(promiseGrid);
+}
+// Replay the benefits animation as the section enters the viewport.
+const benefitsSection=document.querySelector('.pde-benefits-section');
+if(benefitsSection&&'IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const benefitsObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries)benefitsSection.classList.toggle('pde-benefits-in-view',entry.isIntersecting);
+  },{threshold:.15});
+  benefitsObserver.observe(benefitsSection);
+}
 const toggle=document.querySelector('.pde-mobile-toggle');
 const panel=document.getElementById('pde-mobile-menu');
 function closeMenu(returnFocus=false){
@@ -30,6 +91,12 @@ document.addEventListener('submit',event=>{
   if(form.method.toLowerCase()!=='post'&&!form.matches('.wpcf7-form'))return;
   event.preventDefault();
   if(!form.reportValidity())return;
+  if(form.matches('.wpcf7-form') && form.elements.namedItem('your-name')){
+    const fields=[['Name','your-name'],['Phone','your-phone'],['Email','your-email'],['Interested in','your-service'],['Preferred date','your-date'],['Preferred time','your-time'],['Message','your-message']];
+    const message=['Hello, I would like to enquire about Pure Divine Energy.',...fields.map(([label,name])=>{const value=form.elements.namedItem(name)?.value?.trim();return value?`${label}: ${value}`:''}).filter(Boolean)].join('\n');
+    window.location.href=`mailto:hello@puredivineenergy.com?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(message)}`;
+    return;
+  }
   let status=form.querySelector('.frontend-form-status');
   if(!status){status=document.createElement('p');status.className='frontend-form-status';status.setAttribute('role','status');form.append(status)}
   status.textContent='Online submissions are being prepared. Your details have not been sent. Please call, WhatsApp, or email us directly for support.';
@@ -169,7 +236,9 @@ const reduceScrollMotion=window.matchMedia('(prefers-reduced-motion: reduce)').m
 if(!reduceScrollMotion){
   const main=document.querySelector('main, #primary');
   const sectionSelectors=[':scope > section',':scope > article',':scope > .pde-page-shell',':scope > .pde-course-hero',':scope > .pde-course-catalog'];
-  const targets=main?[...new Set(sectionSelectors.flatMap(selector=>[...main.querySelectorAll(selector)]))].filter(element=>!element.hidden):[];
+  // The catalogue can be several viewports tall. Hiding its whole wrapper when
+  // only a small portion intersects makes its sticky navigation disappear.
+  const targets=main?[...new Set(sectionSelectors.flatMap(selector=>[...main.querySelectorAll(selector)]))].filter(element=>!element.hidden&&element.id!=='courses-list'):[];
   const childSelector='.pde-faq-list > details, .pde-course-card, .pde-service-card, .pde-benefit-card, .pde-process-step, .pde-hero-promise, .pde-contact-card, .pde-mini-card';
   for(const target of targets){
     target.classList.add('pde-scroll-reveal');

@@ -8,7 +8,7 @@ const pageDescriptions={
   '/':'Pure Divine Energy Healing Centre in Jaipur offers Reiki learning, spiritual guidance and supportive wellness sessions with Jyotsana Jain.',
   '/about/':'Learn about Pure Divine Energy Healing Centre, Jyotsana Jain and the centre’s approach to Reiki learning and spiritual guidance in Jaipur.',
   '/services/':'Explore Reiki healing, chakra balancing, spiritual guidance and distance-support services from Pure Divine Energy in Jaipur.',
-  '/courses/':'Explore Reiki and energy-healing courses from Pure Divine Energy, from foundational learning to advanced practice.',
+  '/courses/':'Explore Reiki Level 1 to Grandmaster and Colour Prana healing courses with Pure Divine Energy Healing Centre in Jaipur.',
   '/contact/':'Contact Pure Divine Energy Healing Centre in Jaipur for guidance about services, courses and session enquiries.',
   '/book-session/':'Send a session enquiry to Pure Divine Energy Healing Centre and share the support or course guidance you are looking for.',
   '/faq/':'Find clear answers about Pure Divine Energy services, courses, enquiries and learning paths.',
@@ -92,6 +92,15 @@ function prefixPaths(text){if(base==='/')return text;return text.replace(/((?:hr
 await fs.mkdir(output,{recursive:true});
 // Always copy from authoritative src; builds never edit the source.
 await fs.cp(path.join(source,'assets'),path.join(output,'assets'),{recursive:true});
+// Build a small, local Lucide sprite for the static site (no React runtime or CDN).
+const iconNames=['house','sparkles','book-open','info','mail','circle-help','calendar-days','user-round-check','book-open-check','hand-heart','heart-handshake','accessibility','brain','flower-2','hand','orbit','gem','heart','zap','waves','wind','clock','circle-play','file-text','chart-no-axes-combined','graduation-cap','heart-crack','compass','phone','map-pin','message-circle','send','chevron-down','award'];
+const symbols=await Promise.all(iconNames.map(async name=>{
+  const svg=await fs.readFile(path.join(project,'node_modules','lucide-static','icons',`${name}.svg`),'utf8');
+  const contents=svg.match(/<svg\b[^>]*>([\s\S]*?)<\/svg>/)?.[1];
+  if(!contents)throw Error(`Invalid Lucide icon: ${name}`);
+  return `<symbol id="${name}" viewBox="0 0 24 24">${contents}</symbol>`;
+}));
+await fs.writeFile(path.join(output,'assets','icons','pde-lucide.svg'),`<svg xmlns="http://www.w3.org/2000/svg">${symbols.join('')}</svg>`);
 // GitHub Pages reads this file to keep the configured custom domain on every deploy.
 try{await fs.copyFile(path.join(source,'CNAME'),path.join(output,'CNAME'))}catch(error){if(error.code!=='ENOENT')throw error}
 for(const file of ['robots.txt','sitemap.xml']){
@@ -104,6 +113,18 @@ for(const file of files){if(!file.endsWith('.html'))continue;
   for(const include of includes){html=html.replace(include[0],await fs.readFile(path.join(source,'partials',include[1]),'utf8'))}
   const relative=path.relative(path.join(source,'pages'),file);
   const route='/'+relative.split(path.sep).join('/').replace(/index\.html$/,'');
+  // Normalize existing same-site canonical URLs without changing their target path.
+  html=html.replace(/<link\b[^>]*>/gi,tag=>{
+    if(!/\brel\s*=\s*["']canonical["']/i.test(tag))return tag;
+    return tag.replace(/\bhref\s*=\s*(["'])(.*?)\1/i,(attribute,quote,href)=>{
+      try{
+        const url=new URL(href,`${siteOrigin}${route}`);
+        if(!['puredivineenergy.com','www.puredivineenergy.com'].includes(url.hostname))return attribute;
+        url.protocol='https:';url.hostname='puredivineenergy.com';
+        return `href=${quote}${url.href}${quote}`;
+      }catch{return attribute}
+    });
+  });
   // The refreshed catalogue is now the single public Courses experience. Keep
   // the archived source markup available for rollback, but exclude it from the
   // generated production page so it cannot create duplicate content.
@@ -120,9 +141,10 @@ for(const file of files){if(!file.endsWith('.html'))continue;
   html=html.replace(/(<li\b[^>]*class=")([^"]*)("[^>]*>\s*<a\b[^>]*aria-current="page"[^>]*>)/gi,'$1$2 current-menu-item$3');
   // Keep the shared interaction bundle fresh after each visual update without
   // requiring visitors to manually clear their browser cache.
-  html=html.replace(/src=(["'])\/assets\/scripts\/frontend\.js(?:\?[^"']*)?\1/gi,'src="/assets/scripts/frontend.js?v=site-scroll-reveal-3"');
+  html=html.replace(/src=(["'])\/assets\/scripts\/frontend\.js(?:\?[^"']*)?\1/gi,'src="/assets/scripts/frontend.js?v=benefits-motion-20261205"');
+  html=html.replace(/href=(["'])\/assets\/styles\/frontend\.css(?:\?[^"']*)?\1/gi,'href="/assets/styles/frontend.css?v=journal-20261207"');
   html=html.replace('</head>',`${seoMarkup(html,route)}\n<meta name="site-base" content="${base}">\n</head>`);
-  if(!html.includes('data-pde-tracking'))html=html.replace('</body>','<script type="module" src="/assets/scripts/tracking.js" data-pde-tracking></script>\n</body>');
+  if(!html.includes('data-pde-tracking'))html=html.replace('</body>','<script type="module" src="/assets/scripts/tracking.js" data-pde-tracking></script>\n<script type="module" src="/assets/scripts/icons.js?v=2" data-pde-icons></script>\n</body>');
   html=html.replace(/(<body\b[\s\S]*?<\/body>)/i,body=>body.split(/(<[^>]+>)/).map(part=>part.startsWith('<')?part:part.replaceAll('💫','<img class="emoji" draggable="false" role="img" alt="💫" src="/assets/icons/sparkle.svg">')).join(''));
   const destination=path.join(output,relative);
   await fs.mkdir(path.dirname(destination),{recursive:true});await fs.writeFile(destination,prefixPaths(html));

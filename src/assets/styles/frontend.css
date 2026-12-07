@@ -3176,5 +3176,258 @@ body .pde-course-refresh__button--outline { border-color: #bd7e10; background: #
 @media (max-width: 620px) { body .pde-course-refresh__wrap { width: min(calc(100% - 32px), 1200px); } body .pde-course-refresh__hero { padding: 55px 0 49px; } body .pde-course-refresh h1 { font-size: clamp(47px, 13vw, 64px); } body .pde-course-refresh__lead { font-size: 15px; } body .pde-course-refresh__route { padding: 22px; border-radius: 21px; } body .pde-course-refresh__section-head { grid-template-columns: 1fr; gap: 16px; } body .pde-course-refresh__section-head h2 { font-size: clamp(37px, 11vw, 49px); } body .pde-course-refresh__grid { grid-template-columns: 1fr; } body .pde-course-refresh__card { min-height: 0; padding: 23px; } body .pde-course-refresh__help { padding-bottom: 46px; } body .pde-course-refresh__help-inner { align-items: flex-start; padding: 26px 23px; border-radius: 21px; flex-direction: column; } }
 @media (prefers-reduced-motion: reduce) { body .pde-course-refresh * { scroll-behavior: auto !important; transition: none !important; } }
 
+/* Homepage course selector: numbered navigation with one focused course detail. */
+body .pde-home-main #courses-list .pde-course-selector-ready{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.7fr);gap:clamp(18px,3vw,38px);align-items:start}
+body .pde-home-main #courses-list .pde-courses-section-head{grid-column:1/-1;max-width:780px;margin-bottom:8px}
+body .pde-home-main #courses-list .pde-courses-section-head h2{font-size:clamp(35px,4vw,55px)!important;line-height:1.08!important}
+.pde-course-selector{display:grid;gap:7px;padding:24px;border:1px solid rgba(224,184,92,.45);border-radius:26px;background:linear-gradient(150deg,#092550,#123e77);box-shadow:0 18px 36px rgba(7,31,69,.16)}
+.pde-course-selector-title{margin:0 0 12px;color:#f1cc76;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.pde-course-selector-item{display:flex;align-items:center;gap:13px;width:100%;padding:10px;border:1px solid transparent;border-radius:14px;background:transparent;color:#fffaf0;text-align:left;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.pde-course-selector-item:hover,.pde-course-selector-item[aria-pressed=true]{border-color:rgba(241,204,118,.42);background:rgba(241,204,118,.13)}
+.pde-course-selector-number{display:grid;flex:0 0 36px;width:36px;height:36px;place-items:center;border:1px solid rgba(241,204,118,.5);border-radius:50%;color:#f1cc76;font-size:12px;font-weight:800}
+.pde-course-selector-item[aria-pressed=true] .pde-course-selector-number{background:#e7b94f;color:#092550}
+.pde-course-selector-label{display:grid;gap:3px;min-width:0}.pde-course-selector-label small{color:#e7bd64;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.pde-course-selector-label strong{color:#fffaf0;font-size:14px;line-height:1.3}
+body .pde-home-main #courses-list .pde-course-selector-ready .pde-courses-grid{display:block!important;min-width:0!important}
+body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card[hidden]{display:none!important}
+body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:not([hidden]){display:flex!important;flex-direction:column;min-height:0!important;width:100%!important;margin:0!important;padding:clamp(26px,4vw,48px)!important;border:1px solid rgba(198,138,25,.35)!important;border-radius:26px!important;background:linear-gradient(135deg,#fffefa,#f9efd9)!important;box-shadow:0 18px 40px rgba(7,31,69,.1)!important;color:#53657d!important;opacity:1!important;transform:none!important}
+body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card h3,body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-price strong{color:#123b72!important}
+body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card p,body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card li,body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-price span{color:#53657d!important}
+body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card h3{font-size:clamp(30px,3vw,43px)!important;line-height:1.1!important}
+@media(max-width:760px){body .pde-home-main #courses-list .pde-course-selector-ready{grid-template-columns:1fr;gap:16px}.pde-course-selector{padding:17px;gap:5px;border-radius:21px}.pde-course-selector-item{padding:9px}.pde-course-selector-label strong{font-size:13px}body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:not([hidden]){padding:24px 20px!important;border-radius:21px!important}body .pde-home-main #courses-list .pde-courses-section-head{margin-bottom:2px}}
+@media(prefers-reduced-motion:reduce){.pde-course-selector-item{transition:none}}
+@media(min-width:761px){body .pde-home-main #courses-list .pde-course-selector{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d5a342 transparent}}
+@media(max-width:760px){body .pde-home-main #courses-list .pde-course-selector{max-height:min(42vh,320px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d5a342 transparent}body .pde-home-main #courses-list .pde-courses-grid{scroll-margin-top:90px}}
+body .pde-home-main #courses-list .pde-course-selector-ready .pde-courses-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important;align-items:start!important}
+body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:not([hidden]){scroll-margin-top:120px}
+@media(min-width:761px){body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:not([hidden]){position:sticky;top:110px}body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:nth-child(2){top:122px}body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:nth-child(3){top:134px}body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:nth-child(4){top:146px}body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:nth-child(5){top:158px}body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:nth-child(6){top:170px}}
+
+/* Homepage design refresh: a calmer visual rhythm and a more distinctive brand presence. */
+body .pde-home-main>.pde-hero-refresh{background:linear-gradient(90deg,rgba(255,253,248,.97) 0%,rgba(255,250,240,.91) 53%,rgba(255,248,230,.76) 100%),url('/assets/pde/serene-zen-stones-lotus-glow.png') center/cover no-repeat!important}
+body .pde-home-main>.pde-hero-refresh .pde-home-hero-title{max-width:12ch!important;letter-spacing:-.045em!important;line-height:1.02!important}
+body .pde-home-main>.pde-hero-refresh .pde-home-hero-text{max-width:48ch!important;line-height:1.7!important}
+body .pde-home-main>.pde-hero-refresh .pde-hero-portrait{border-radius:clamp(24px,3vw,42px)!important;box-shadow:0 24px 65px rgba(7,31,69,.16)!important}
+body .pde-home-main>.pde-section .pde-section-head h2{letter-spacing:-.035em}
+body .pde-home-about-showcase{gap:clamp(28px,5vw,70px)!important;background:linear-gradient(125deg,#fffdf9,#f8edda)!important}
+body .pde-home-about-showcase .pde-about-point{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease!important}
+body .pde-home-about-showcase .pde-about-point:hover{transform:translateY(-4px);border-color:rgba(198,138,25,.5)!important;box-shadow:0 18px 32px rgba(7,31,69,.1)!important}
+body .pde-home-main .pde-process-card{border-radius:24px!important;box-shadow:0 14px 32px rgba(7,31,69,.08)!important}
+body .pde-home-main .pde-service-grid{box-shadow:0 22px 48px rgba(7,31,69,.16)!important}
+body .pde-home-main .pde-service-card:focus-within{outline:2px solid #e9c46c;outline-offset:-5px}
+body .pde-home-main .pde-section-head>p{max-width:54ch!important}
+@media(max-width:760px){body .pde-home-main>.pde-hero-refresh .pde-home-hero-title{max-width:12ch!important;font-size:clamp(42px,10.5vw,60px)!important}body .pde-home-main>.pde-hero-refresh .pde-hero-portrait{border-radius:25px!important}body .pde-home-about-showcase{gap:26px!important}body .pde-home-main .pde-section-head h2{overflow-wrap:break-word}}
+
+/* Course certificates and smoother catalogue flow. */
+body .pde-student-certificates{padding:clamp(40px,5vw,66px) 0!important;background:#f9f1e4}
+.pde-student-certificates-inner{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(24px,4vw,48px);border:1px solid rgba(198,138,25,.3);border-radius:28px;background:#fffdf8;box-shadow:0 15px 35px rgba(7,31,69,.07)}
+.pde-student-certificates h2{margin:12px 0;color:#123b72;font-size:clamp(32px,3.5vw,48px);line-height:1.12}.pde-student-certificates p{max-width:48ch;color:#5e6a7e;line-height:1.7}.pde-student-certificates figure{margin:0}.pde-student-certificates img{display:block;width:100%;height:auto;border:1px solid #e5c781;border-radius:15px}.pde-student-certificates figcaption{padding-top:9px;color:#69768a;font-size:13px}
+body .pde-home-main #courses-list .pde-course-selector-ready{overflow:visible!important;align-items:start!important}body .pde-home-main #courses-list .pde-course-selector{align-self:start!important;z-index:4}
+@media(max-width:760px){.pde-student-certificates-inner{grid-template-columns:1fr;padding:24px;border-radius:22px}body .pde-home-main #courses-list .pde-course-selector{max-height:none;overflow:visible}}
+
+/* Clip horizontal decoration without creating a scrolling ancestor for sticky course cards. */
+@supports (overflow:clip){html,body{overflow-x:clip!important}}
+
+/* Consistent, decorative Lucide icons across existing components. */
+.pde-icon{display:inline-block;flex:0 0 auto;width:18px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.9;pointer-events:none}
+.pde-desktop-nav .menu-link,.pde-mobile-nav .menu-link,.pde-footer-links a,.pde-footer-contact a{display:inline-flex;align-items:center;gap:7px}
+.pde-desktop-nav .pde-icon,.pde-mobile-nav .pde-icon,.pde-footer-links .pde-icon,.pde-footer-contact .pde-icon{width:16px;height:16px}
+.pde-header-cta:has(>.pde-icon),.pde-mobile-cta-wrap .pde-btn:has(>.pde-icon){display:inline-flex!important;align-items:center;justify-content:center;gap:7px}.pde-header-cta .pde-icon,.pde-mobile-cta-wrap .pde-icon{width:17px;height:17px}
+.pde-footer-links a:has(>.pde-icon)::before{display:none!important}.pde-footer-col h3>.pde-icon{width:19px;height:19px;margin-right:8px;color:#e6bf68}
+.pde-hero-promise-icon>.pde-icon,.pde-benefit-icon>.pde-icon,.pde-about-point-icon>.pde-icon,.pde-service-icon>.pde-icon,.pde-sv2-icon>.pde-icon,.pde-v2-icon>.pde-icon{width:26px!important;height:26px!important;fill:none!important;stroke:currentColor!important}
+.pde-sv2-icon>.pde-icon,.pde-v2-icon>.pde-icon{color:#b77a12}.pde-benefit-card.pde-dark-surface .pde-icon,.pde-service-card .pde-icon{color:#efcc77}
+.pde-icon-feature{width:25px;height:25px;margin:0 0 12px;color:#123b72}.pde-icon-small{width:16px;height:16px;margin-right:7px}
+.pde-icon-course{width:24px;height:24px;margin-right:9px;color:#c38a1c}.pde-course-refresh__card--navy .pde-icon-course{color:#efcc77}
+.pde-icon-heading{width:28px;height:28px;margin-right:10px;color:#d5a13b;vertical-align:baseline}
+summary.pde-has-chevron::after{display:none!important}summary.pde-has-chevron{position:relative}summary .pde-icon-chevron{position:absolute;right:16px;top:50%;width:22px;height:22px;transform:translateY(-50%);color:#bc7f13;transition:transform .25s ease}details[open]>summary .pde-icon-chevron{transform:translateY(-50%) rotate(180deg)}
+.pde-chat-launcher-icon>.pde-icon{width:19px;height:19px}#pde-chat-launcher{transition:transform .2s ease,box-shadow .2s ease}#pde-chat-launcher:hover{transform:translateY(-2px)}
+@media(max-width:640px){.pde-icon-heading{width:23px;height:23px}.pde-icon-course{width:21px;height:21px}}
+@media(prefers-reduced-motion:reduce){summary .pde-icon-chevron,#pde-chat-launcher{transition:none!important}}
+
+/* Course catalogue: a readable heading and consistently aligned course cards. */
+body .pde-course-refresh__section-head{grid-template-columns:minmax(0,1.35fr) minmax(230px,.65fr);gap:clamp(24px,5vw,70px);align-items:end;margin-bottom:clamp(28px,3vw,40px)}
+body .pde-course-refresh__section-head h2{max-width:21ch;font-size:clamp(36px,4vw,55px);line-height:1.08;letter-spacing:-.035em}
+body .pde-course-refresh__section-head>p{max-width:39ch;margin:0 0 5px;line-height:1.65}
+body .pde-course-refresh__grid{align-items:stretch;gap:clamp(14px,1.6vw,20px)}
+body .pde-course-refresh__card{display:grid;grid-template-rows:auto minmax(74px,auto) minmax(72px,auto) 1fr auto;align-content:start;min-height:390px;padding:clamp(22px,2.2vw,30px)}
+body .pde-course-refresh__card-top{margin-top:8px;min-width:0}
+body .pde-course-refresh__card h3{margin:24px 0 0;font-size:clamp(25px,2.1vw,32px);line-height:1.14;overflow-wrap:break-word}
+body .pde-course-refresh__card h3 .pde-icon-course{vertical-align:-.1em}
+body .pde-course-refresh__card>p{margin:12px 0 16px;line-height:1.6}
+body .pde-course-refresh__card ul{align-content:start;gap:8px;margin:0;padding-top:15px;line-height:1.5}
+body .pde-course-refresh__card>a{justify-self:start;margin-top:0;padding-top:22px}
+@media(max-width:900px){body .pde-course-refresh__section-head{grid-template-columns:1fr;gap:14px}body .pde-course-refresh__section-head h2{max-width:24ch}body .pde-course-refresh__card{grid-template-rows:auto minmax(68px,auto) minmax(68px,auto) 1fr auto}}
+@media(max-width:620px){body .pde-course-refresh__section-head h2{max-width:18ch;font-size:clamp(34px,9vw,44px)}body .pde-course-refresh__card{grid-template-rows:auto;min-height:0;padding:23px}body .pde-course-refresh__card h3{margin-top:21px;font-size:28px}body .pde-course-refresh__card>p{margin-bottom:14px}body .pde-course-refresh__card>a{padding-top:19px}}
+@media(prefers-reduced-motion:reduce){body .pde-home-about-showcase .pde-about-point{transition:none!important}body .pde-home-about-showcase .pde-about-point:hover{transform:none!important}}
+
+/* Courses hero: balanced type and a gentle, staggered entrance. */
+body .pde-course-refresh__hero{padding:clamp(58px,7vw,96px) 0!important}
+body .pde-course-refresh__hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(320px,.82fr);gap:clamp(35px,6vw,84px)}
+body .pde-course-refresh__intro h1{max-width:14ch;font-size:clamp(48px,5.4vw,72px);line-height:1.04;letter-spacing:-.04em}
+body .pde-course-refresh__lead{max-width:54ch;margin-top:20px;line-height:1.65}
+body .pde-course-refresh__route{padding:clamp(25px,3vw,38px);border-radius:25px}
+body .pde-course-refresh__route li{padding:13px;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+body .pde-course-refresh__route li:hover{background:#fffdf8;border-color:rgba(198,138,25,.45);transform:translateX(3px)}
+@media(prefers-reduced-motion:no-preference){
+ body .pde-course-refresh__intro .pde-course-refresh__eyebrow{animation:pde-course-hero-rise .6s .05s ease-out both}
+ body .pde-course-refresh__intro h1{animation:pde-course-hero-rise .7s .12s ease-out both}
+ body .pde-course-refresh__lead{animation:pde-course-hero-rise .7s .22s ease-out both}
+ body .pde-course-refresh__actions{animation:pde-course-hero-rise .7s .32s ease-out both}
+ body .pde-course-refresh__route{animation:pde-course-hero-rise .8s .2s ease-out both}
+ body .pde-course-refresh__route li:nth-child(1){animation:pde-course-hero-rise .55s .4s ease-out both}
+ body .pde-course-refresh__route li:nth-child(2){animation:pde-course-hero-rise .55s .5s ease-out both}
+ body .pde-course-refresh__route li:nth-child(3){animation:pde-course-hero-rise .55s .6s ease-out both}
+}
+@keyframes pde-course-hero-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){body .pde-course-refresh__hero-grid{grid-template-columns:1fr;gap:32px}body .pde-course-refresh__intro h1{max-width:15ch}}
+@media(max-width:620px){body .pde-course-refresh__hero{padding:48px 0!important}body .pde-course-refresh__intro h1{font-size:clamp(42px,10vw,56px);max-width:14ch}body .pde-course-refresh__route{padding:23px}body .pde-course-refresh__route li{padding:11px}}
+@media(prefers-reduced-motion:reduce){body .pde-course-refresh__route li{transition:none}body .pde-course-refresh__route li:hover{transform:none}}
+
+/* A connected learning journey gives the course hero its own visual identity. */
+body .pde-course-refresh__hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(330px,.85fr);align-items:center}
+body .pde-course-refresh__intro h1{max-width:13ch;font-size:clamp(48px,5.3vw,74px);line-height:1.04}
+body .pde-course-refresh__route{padding:clamp(28px,3.4vw,44px);background:linear-gradient(145deg,#fffdf8,#f8eacb);border-radius:30px}
+body .pde-course-refresh__route::after{top:-80px;right:-76px;width:220px;height:220px;opacity:.65}
+body .pde-course-refresh__route-heading{max-width:15ch;margin:0 0 22px;color:#123b72;font-family:var(--pde-display,Georgia,serif);font-size:clamp(30px,3vw,40px);font-weight:500;line-height:1.1}
+body .pde-course-refresh__route ol{position:relative;gap:0;margin:0;padding:0;list-style:none}
+body .pde-course-refresh__route ol::before{position:absolute;top:18px;bottom:30px;left:17px;width:1px;background:rgba(198,138,25,.38);content:""}
+body .pde-course-refresh__route li{position:relative;grid-template-columns:35px minmax(0,1fr);gap:16px;align-items:start;padding:0 0 21px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#5b6d85;font-size:13px;line-height:1.5}
+body .pde-course-refresh__route li:last-child{padding-bottom:0}
+body .pde-course-refresh__route li:hover{background:transparent;transform:none}
+body .pde-course-refresh__route li b{position:relative;z-index:1;width:35px;height:35px;border:1px solid #d6a034;background:#fff7e3;color:#a96c0b}
+body .pde-course-refresh__route li strong{display:block;margin:0 0 3px;color:#123b72;font-family:var(--pde-body,Arial,sans-serif);font-size:14px}
+body .pde-course-refresh__route-note{margin-top:24px;padding-top:17px}
+@media(max-width:900px){body .pde-course-refresh__hero-grid{grid-template-columns:1fr;gap:32px}body .pde-course-refresh__route{max-width:700px}}
+@media(max-width:620px){body .pde-course-refresh__route{padding:26px 23px;border-radius:22px}body .pde-course-refresh__route-heading{font-size:31px}body .pde-course-refresh__route li{padding:0 0 18px}body .pde-course-refresh__route li:last-child{padding-bottom:0}}
+
+/* Refine the learning-path card's reading rhythm and guidance action. */
+body .pde-course-refresh .pde-course-refresh__route-heading{max-width:17ch;margin:0 0 clamp(25px,3vw,34px);font-size:clamp(30px,2.8vw,39px);line-height:1.12}
+body .pde-course-refresh__route-label{margin-bottom:15px;letter-spacing:.14em}
+body .pde-course-refresh__route ol{margin:0 0 4px}
+body .pde-course-refresh__route li{gap:17px;padding-bottom:23px;line-height:1.52}
+body .pde-course-refresh__route li:last-child{padding-bottom:0}
+body .pde-course-refresh__route li b{box-shadow:0 0 0 5px rgba(236,200,115,.12)}
+body .pde-course-refresh__route li strong{font-size:15px;margin-bottom:3px}
+body .pde-course-refresh__route-note{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-top:25px;padding-top:17px}
+body .pde-course-refresh__route-note p{margin:0;color:#68778a;font-size:12px;line-height:1.45}
+body .pde-course-refresh__route-note a{display:inline-flex;align-items:center;gap:8px;color:#123b72;font-size:12px;font-weight:800;text-decoration:none}
+body .pde-course-refresh__route-note a span{color:#b77b13;transition:transform .2s ease}
+body .pde-course-refresh__route-note a:hover span{transform:translateX(4px)}
+@media(max-width:620px){body .pde-course-refresh .pde-course-refresh__route-heading{margin-bottom:25px;font-size:31px}body .pde-course-refresh__route li{padding-bottom:19px}body .pde-course-refresh__route li:last-child{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){body .pde-course-refresh__route-note a span{transition:none}}
+
+/* Keep each promise icon centred and each text column aligned. */
+body .pde-hero-promise-grid{align-items:stretch}
+body .pde-hero-promise{align-items:flex-start!important;gap:14px!important}
+body .pde-hero-promise .pde-hero-promise-icon{display:grid!important;place-items:center!important;align-self:flex-start;flex-shrink:0}
+body .pde-hero-promise .pde-hero-promise-icon>.pde-icon{display:block;margin:0!important;position:static!important}
+body .pde-hero-promise>div{min-width:0;flex:1}
+body .pde-hero-promise strong{line-height:1.25!important}
+@media(max-width:640px){body .pde-hero-promise{gap:12px!important}body .pde-hero-promise .pde-hero-promise-icon>.pde-icon{width:23px!important;height:23px!important}}
+
+/* Four promise cards styled to match the supplied cream, navy and gold reference. */
+body .pde-hero-promise-grid{gap:14px!important;align-items:stretch}
+body .pde-hero-promise-grid .pde-hero-promise:nth-child(n){display:grid!important;grid-template-columns:clamp(52px,5vw,76px) minmax(0,1fr);gap:clamp(11px,1.2vw,18px)!important;align-items:start!important;min-height:158px!important;padding:20px 16px!important;border:1px solid rgba(198,138,25,.42)!important;border-radius:22px!important;background:#fbf5e9!important;box-shadow:0 9px 22px rgba(7,31,69,.06)!important}
+body .pde-hero-promise-grid .pde-hero-promise::after{display:none!important}
+body .pde-hero-promise-grid .pde-hero-promise-icon{display:grid!important;place-items:center!important;width:clamp(52px,5vw,76px)!important;height:clamp(52px,5vw,76px)!important;border:0!important;border-radius:50%!important;background:#fffaf1!important;color:#0b2c60!important;box-shadow:0 5px 14px rgba(198,138,25,.12)!important}
+body .pde-hero-promise-grid .pde-hero-promise-icon>.pde-icon{width:52%!important;height:52%!important;stroke-width:1.8!important}
+body .pde-hero-promise-grid .pde-hero-promise>div{min-width:0;padding-left:clamp(11px,1.2vw,17px);border-left:2px solid #d09a2a}
+body .pde-hero-promise-grid .pde-hero-promise strong{margin:0 0 12px!important;color:#092756!important;font-size:clamp(14px,1.22vw,18px)!important;font-weight:800;letter-spacing:-.025em;line-height:1.14!important;text-transform:uppercase}
+body .pde-hero-promise-grid .pde-hero-promise div>span{color:#515f73!important;font-size:clamp(12px,1.05vw,15px)!important;line-height:1.5!important}
+@media(max-width:960px){body .pde-hero-promise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body .pde-hero-promise-grid .pde-hero-promise:nth-child(n){min-height:138px!important}}
+@media(max-width:560px){body .pde-hero-promise-grid{grid-template-columns:1fr}body .pde-hero-promise-grid .pde-hero-promise:nth-child(n){grid-template-columns:58px minmax(0,1fr);min-height:0!important;padding:17px!important;border-bottom:1px solid rgba(198,138,25,.42)!important}body .pde-hero-promise-grid .pde-hero-promise-icon{width:58px!important;height:58px!important}body .pde-hero-promise-grid .pde-hero-promise strong{font-size:15px!important;margin-bottom:7px!important}body .pde-hero-promise-grid .pde-hero-promise div>span{font-size:13px!important}}
+
+/* Promise cards: replay a gentle stagger as the strip enters the viewport. */
+@media(prefers-reduced-motion:no-preference){
+ body .pde-promise-in-view .pde-hero-promise .pde-hero-promise-icon{animation:pde-promise-icon-in .65s cubic-bezier(.2,.75,.25,1) backwards}
+ body .pde-promise-in-view .pde-hero-promise>div{animation:pde-promise-copy-in .6s ease-out both}
+ body .pde-promise-in-view .pde-hero-promise:nth-child(2) .pde-hero-promise-icon,body .pde-promise-in-view .pde-hero-promise:nth-child(2)>div{animation-delay:.1s}
+ body .pde-promise-in-view .pde-hero-promise:nth-child(3) .pde-hero-promise-icon,body .pde-promise-in-view .pde-hero-promise:nth-child(3)>div{animation-delay:.2s}
+ body .pde-promise-in-view .pde-hero-promise:nth-child(4) .pde-hero-promise-icon,body .pde-promise-in-view .pde-hero-promise:nth-child(4)>div{animation-delay:.3s}
+ body .pde-hero-promise-grid .pde-hero-promise-icon{transition:transform .25s ease,box-shadow .25s ease}
+ body .pde-hero-promise-grid .pde-hero-promise:hover .pde-hero-promise-icon{transform:translateY(-3px) scale(1.04);box-shadow:0 9px 20px rgba(198,138,25,.18)!important}
+}
+@keyframes pde-promise-icon-in{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pde-promise-copy-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Reference-inspired dimensional navy and gold promise illustrations. */
+body .pde-hero-promise-grid .pde-hero-promise:nth-child(n) .pde-hero-promise-icon{background-image:url('/assets/pde/promise-icons-gold-navy.png')!important;background-size:400% auto!important;background-repeat:no-repeat!important;background-position:0% 50%!important;box-shadow:none!important}
+body .pde-hero-promise-grid .pde-hero-promise:nth-child(2) .pde-hero-promise-icon{background-position:33.333% 50%!important}
+body .pde-hero-promise-grid .pde-hero-promise:nth-child(3) .pde-hero-promise-icon{background-position:66.667% 50%!important}
+body .pde-hero-promise-grid .pde-hero-promise:nth-child(4) .pde-hero-promise-icon{background-position:100% 50%!important}
+body .pde-hero-promise-grid .pde-hero-promise-icon>svg{visibility:hidden}
+
+/* Dimensional Body, Mind and Soul illustrations, matching the supplied reference. */
+body .pde-benefits-section .pde-benefit-card{border:1px solid rgba(198,138,25,.3)!important;background:#fffaf1!important;border-radius:26px!important;box-shadow:0 14px 30px rgba(166,110,22,.11)!important}
+body .pde-benefits-section .pde-benefit-card::before{display:none!important}
+body .pde-benefits-section .pde-benefit-card.pde-dark-surface{background:linear-gradient(145deg,#08254c,#123d73)!important;border-color:rgba(198,138,25,.45)!important}
+body .pde-benefits-section .pde-benefit-card .pde-benefit-icon{display:block!important;width:82px!important;height:82px!important;margin:0 0 20px!important;border:0!important;border-radius:22px!important;background-image:url('/assets/pde/body-mind-soul-icons.png')!important;background-size:300% auto!important;background-repeat:no-repeat!important;background-position:0% 50%!important;box-shadow:0 8px 20px rgba(166,110,22,.15)!important}
+body .pde-benefits-section .pde-benefit-card:nth-child(2) .pde-benefit-icon{background-image:url('/assets/pde/mind-icon-navy-gold.png')!important;background-size:cover!important;background-position:center!important;background-color:#071d40!important}
+body .pde-benefits-section .pde-benefit-card:nth-child(3) .pde-benefit-icon{background-position:100% 50%!important}
+body .pde-benefits-section .pde-benefit-card .pde-benefit-icon>svg{visibility:hidden}
+body .pde-benefits-section .pde-benefit-card h3{color:#0b2c55;font-size:clamp(30px,2.6vw,40px)!important}
+body .pde-benefits-section .pde-benefit-card li::marker{color:#c58d23}
+@media(max-width:760px){body .pde-benefits-section .pde-benefit-grid{grid-template-columns:1fr!important}body .pde-benefits-section .pde-benefit-card .pde-benefit-icon{width:70px!important;height:70px!important;margin-bottom:16px!important}}
+@media(prefers-reduced-motion:no-preference){
+  body .pde-benefits-in-view .pde-benefit-card .pde-benefit-icon{animation:pde-benefit-icon-enter .7s cubic-bezier(.2,.7,.2,1) both}
+  body .pde-benefits-in-view .pde-benefit-card h3,body .pde-benefits-in-view .pde-benefit-card ul{animation:pde-benefit-content-enter .65s ease-out both}
+  body .pde-benefits-in-view .pde-benefit-card:nth-child(2) .pde-benefit-icon,body .pde-benefits-in-view .pde-benefit-card:nth-child(2) h3,body .pde-benefits-in-view .pde-benefit-card:nth-child(2) ul{animation-delay:.12s}
+  body .pde-benefits-in-view .pde-benefit-card:nth-child(3) .pde-benefit-icon,body .pde-benefits-in-view .pde-benefit-card:nth-child(3) h3,body .pde-benefits-in-view .pde-benefit-card:nth-child(3) ul{animation-delay:.24s}
+}
+@keyframes pde-benefit-icon-enter{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pde-benefit-content-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Whole-self benefits: one visual language across all three cards. */
+/* Homepage journal introduction. */
+body .pde-home-main>.pde-journal-section{background:#f7efdf!important}
+.pde-journal-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(30px,6vw,80px);align-items:center}
+.pde-journal-intro h2{max-width:12ch;margin:16px 0;color:#102f58;font-family:var(--pde-display,Georgia,serif);font-size:clamp(36px,4vw,56px);line-height:1.04;font-weight:500}
+.pde-journal-intro p{max-width:42ch;color:#596d83;font-size:16px;line-height:1.65}
+.pde-journal-link{display:inline-flex;gap:20px;align-items:center;margin-top:18px;padding:12px 0;border-bottom:1px solid #c88d1d;color:#123b73;font-weight:700;text-decoration:none}
+.pde-journal-link span{color:#c0881a;font-size:20px;transition:transform .2s ease}.pde-journal-link:hover span,.pde-journal-link:focus-visible span{transform:translate(3px,-3px)}
+.pde-journal-topics{display:grid;gap:10px}.pde-journal-topics>div{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:baseline;padding:17px 20px;border:1px solid #e9d6b1;border-radius:16px;background:#fffbf4}.pde-journal-topics span{grid-row:span 2;color:#b77c12;font-size:12px;font-weight:700;letter-spacing:.1em}.pde-journal-topics strong{color:#123b73;font-size:16px}.pde-journal-topics p{margin:4px 0 0;color:#607087;font-size:14px;line-height:1.5}
+@media(max-width:760px){.pde-journal-layout{grid-template-columns:1fr;gap:24px}.pde-journal-intro h2{font-size:38px}.pde-journal-topics>div{padding:15px 16px}}
+body .pde-benefits-section{padding:clamp(58px,6vw,82px) 0!important;background:#faf5eb!important}
+body .pde-benefits-section::before{display:none!important}
+body .pde-benefits-section .pde-section-head{max-width:720px!important;margin:0 auto 38px!important}
+body .pde-benefits-section .pde-section-head h2{color:#102f58!important;max-width:650px;margin:16px auto!important}
+body .pde-benefits-section .pde-section-head p{color:#5a6d83!important}
+body .pde-benefits-section .pde-benefit-grid{gap:18px!important;align-items:stretch!important}
+body .pde-benefits-section .pde-benefit-card,body .pde-benefits-section .pde-benefit-card.pde-dark-surface{position:relative!important;overflow:hidden!important;min-height:310px!important;padding:32px!important;border:1px solid #e8d4ad!important;border-radius:20px!important;background:#fffdf8!important;color:#17385f!important;box-shadow:0 12px 32px rgba(20,41,66,.06)!important}
+body .pde-benefits-section .pde-benefit-card::after{position:absolute;top:35px;right:32px;color:#bb8a2c;font-size:12px;font-weight:700;letter-spacing:.12em;content:'01'}
+body .pde-benefits-section .pde-benefit-card:nth-child(2)::after{content:'02'}
+body .pde-benefits-section .pde-benefit-card:nth-child(3)::after{content:'03'}
+body .pde-benefits-section .pde-benefit-card .pde-benefit-icon,body .pde-benefits-section .pde-benefit-card:nth-child(2) .pde-benefit-icon,body .pde-benefits-section .pde-benefit-card:nth-child(3) .pde-benefit-icon{display:block!important;width:86px!important;height:86px!important;margin:0 0 24px!important;border:0!important;border-radius:20px!important;background-image:url('/assets/pde/body-mind-soul-icons.png')!important;background-size:300% auto!important;background-repeat:no-repeat!important;background-position:0% 50%!important;box-shadow:0 8px 20px rgba(166,110,22,.14)!important}
+body .pde-benefits-section .pde-benefit-card:nth-child(2) .pde-benefit-icon{background-position:50% 50%!important}
+body .pde-benefits-section .pde-benefit-card:nth-child(3) .pde-benefit-icon{background-position:100% 50%!important}
+body .pde-benefits-section .pde-benefit-card .pde-benefit-icon>svg{visibility:hidden!important}
+body .pde-benefits-section .pde-benefit-card .pde-benefit-icon>svg.pde-icon{stroke:#123761!important;fill:none!important}
+body .pde-benefits-section .pde-benefit-card h3,body .pde-benefits-section .pde-benefit-card.pde-dark-surface h3{margin:0 0 18px!important;color:#102f58!important;font-size:36px!important;font-weight:500!important;line-height:1.1!important}
+body .pde-benefits-section .pde-benefit-card ul,body .pde-benefits-section .pde-benefit-card.pde-dark-surface ul{margin:0!important;padding:18px 0 0!important;border-top:1px solid #eee2cd;color:#53677e!important;list-style:none!important}
+body .pde-benefits-section .pde-benefit-card li{position:relative;margin:0 0 9px!important;padding-left:19px!important;color:#53677e!important;font-size:15px!important;line-height:1.5!important}
+body .pde-benefits-section .pde-benefit-card li::before{position:absolute;top:.65em;left:1px;width:6px;height:6px;border-radius:50%;background:#c79531;content:''}
+@media(max-width:760px){body .pde-benefits-section .pde-section-head{margin-bottom:26px!important}body .pde-benefits-section .pde-benefit-card,body .pde-benefits-section .pde-benefit-card.pde-dark-surface{min-height:0!important;padding:25px!important}body .pde-benefits-section .pde-benefit-card::after{top:28px;right:25px}body .pde-benefits-section .pde-benefit-card .pde-benefit-icon{width:58px!important;height:58px!important;margin-bottom:19px!important}}
+
+/* Balanced spacing between the main content sections. */
+body .pde-home-main>.pde-section{padding-top:40px!important;padding-bottom:40px!important}
+body .pde-home-main>.pde-section+.pde-section{padding-top:30px!important}
+body .pde-home-main>.pde-benefits-section{padding-top:40px!important;padding-bottom:40px!important}
+body .pde-home-main>.pde-section .pde-section-head{margin-bottom:28px!important}
+body.pde-faq-page .pde-faq-main>.pde-faq-section{padding-top:28px!important;padding-bottom:28px!important}
+body.pde-faq-page .pde-faq-main>.pde-faq-section+.pde-faq-section{padding-top:12px!important}
+body .pde-courses-page .pde-course-refresh__catalogue{padding-top:48px!important;padding-bottom:40px!important}
+body .pde-courses-page .pde-course-refresh__help{padding-bottom:42px!important}
+body .pde-sv2>section:not(.pde-sv2-hero){padding-top:36px!important;padding-bottom:36px!important}
+body .pde-contact-v2 .pde-contact-faq{padding-top:22px!important;padding-bottom:42px!important}
+@media(max-width:760px){
+  body .pde-home-main>.pde-section,body .pde-home-main>.pde-benefits-section{padding-top:32px!important;padding-bottom:32px!important}
+  body .pde-home-main>.pde-section+.pde-section{padding-top:22px!important}
+  body .pde-home-main>.pde-section .pde-section-head{margin-bottom:22px!important}
+  body.pde-faq-page .pde-faq-main>.pde-faq-section{padding-top:20px!important;padding-bottom:20px!important}
+  body.pde-faq-page .pde-faq-main>.pde-faq-section+.pde-faq-section{padding-top:8px!important}
+  body .pde-courses-page .pde-course-refresh__catalogue{padding-top:34px!important;padding-bottom:30px!important}
+  body .pde-courses-page .pde-course-refresh__help{padding-bottom:32px!important}
+  body .pde-sv2>section:not(.pde-sv2-hero){padding-top:26px!important;padding-bottom:26px!important}
+  body .pde-contact-v2 .pde-contact-faq{padding-top:16px!important;padding-bottom:32px!important}
+}
+
 /* Booking enquiry: a clear, honest request flow while live scheduling is prepared. */
 .pde-booking-enquiry{max-width:1080px;margin:0 auto;padding:clamp(40px,6vw,76px) 22px 58px}.pde-booking-enquiry__intro{max-width:720px;margin:0 auto 28px;text-align:center}.pde-booking-enquiry__intro h1{margin:12px auto;color:#071f45;font-family:var(--pde-serif,var(--pde-display,Georgia,serif));font-size:clamp(38px,5vw,62px);font-weight:500;line-height:1.04;letter-spacing:-.035em}.pde-booking-enquiry__intro p{max-width:60ch;margin:0 auto;color:#5e6a7e;font-size:16px;line-height:1.7}.pde-booking-enquiry__assurance{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}.pde-booking-enquiry__assurance span{padding:8px 12px;border:1px solid rgba(198,138,25,.3);border-radius:999px;background:#fffaf0;color:#153b71;font-size:12px;font-weight:700}.pde-booking-enquiry__form{padding:clamp(22px,4vw,42px);border:1px solid rgba(198,138,25,.28);border-radius:28px;background:linear-gradient(145deg,#fffefa,#fff7e9);box-shadow:0 22px 48px rgba(7,31,69,.08)}.pde-booking-enquiry .pde-cf7-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px}.pde-booking-enquiry .pde-field-full{grid-column:1/-1}.pde-booking-enquiry label{display:inline-block;margin-bottom:6px;color:#153b71;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.pde-booking-enquiry input,.pde-booking-enquiry select,.pde-booking-enquiry textarea{box-sizing:border-box;width:100%;min-height:50px;padding:12px 15px;border:1px solid rgba(198,138,25,.3);border-radius:13px;background:#fffdf9;color:#071f45;font:inherit}.pde-booking-enquiry textarea{min-height:124px;resize:vertical}.pde-booking-enquiry input:focus,.pde-booking-enquiry select:focus,.pde-booking-enquiry textarea:focus{outline:3px solid rgba(198,138,25,.16);border-color:#c68a19}.pde-booking-enquiry .pde-submit-wrap{padding-top:4px}.pde-booking-enquiry .pde-cf7-submit{width:100%;min-height:52px;border:1px solid #b7780b;border-radius:999px;background:linear-gradient(135deg,#e0b347,#bf7b09);color:#071f45;font-weight:800;cursor:pointer}.pde-booking-enquiry .frontend-form-status{margin:14px 0 0;color:#5e6a7e;font-size:14px;line-height:1.55}.pde-booking-enquiry__fallback{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;padding:17px 20px;border:1px solid rgba(198,138,25,.25);border-radius:18px;background:#fffdf8}.pde-booking-enquiry__fallback p{max-width:42ch;margin:0;color:#5e6a7e;font-size:14px;line-height:1.55}.pde-booking-enquiry__fallback strong{color:#071f45}.pde-booking-enquiry__fallback div{display:flex;flex-wrap:wrap;gap:9px}.pde-booking-enquiry__fallback a{padding:9px 12px;border-radius:999px;background:#071f45;color:#fffaf0;font-size:12px;font-weight:800;text-decoration:none}.pde-booking-enquiry__fallback a:nth-child(2){background:#c68a19;color:#071f45}@media(max-width:680px){.pde-booking-enquiry{padding:34px 16px 44px}.pde-booking-enquiry__form{padding:22px 18px;border-radius:23px}.pde-booking-enquiry .pde-cf7-grid{grid-template-columns:1fr}.pde-booking-enquiry .pde-field-full{grid-column:auto}.pde-booking-enquiry__fallback{align-items:flex-start;flex-direction:column}.pde-booking-enquiry__fallback div{width:100%}.pde-booking-enquiry__fallback a{flex:1;text-align:center}.pde-booking-enquiry__intro h1{font-size:40px}}

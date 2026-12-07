@@ -24,6 +24,7 @@ artifacts/
 *.kdbx
 credentials.json
 credentials.*.json
+drafts/blog/
 service-account*.json
 .aws/
 .ssh/
