@@ -6,6 +6,8 @@ const root=path.join(project,process.env.OUTPUT_DIR||'dist');
 async function walk(dir){const files=[];for(const entry of await fs.readdir(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);files.push(...(entry.isDirectory()?await walk(file):[file]))}return files}
 const files=await walk(root);const htmlFiles=files.filter(file=>file.endsWith('.html'));
 const failures=[];const cssFiles=new Set();
+const home=await fs.readFile(path.join(root,'index.html'),'utf8');
+if(/<meta\s+http-equiv=["']refresh["']/i.test(home)||!home.includes('pde-home-main'))failures.push({file:'index.html',error:'Homepage is missing or unexpectedly redirects'});
 for(const required of ['robots.txt','sitemap.xml']){
   try{await fs.access(path.join(root,required))}catch{failures.push({file:required,error:'Missing required SEO file'})}
 }

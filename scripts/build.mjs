@@ -114,7 +114,8 @@ for(const file of files){if(!file.endsWith('.html'))continue;
   const relative=path.relative(path.join(source,'pages'),file);
   const route='/'+relative.split(path.sep).join('/').replace(/index\.html$/,'');
   // Retire the old post and archive pages while preserving their existing URLs.
-  if(/<body\b[^>]*\bsingle-post\b/i.test(html)||/^\/(?:author|category)\//.test(route)||route.startsWith('/blog/page/')){
+  const bodyClass=html.match(/<body\b[^>]*\bclass=["']([^"']*)["']/i)?.[1]?.split(/\s+/)||[];
+  if(bodyClass.includes('single-post')||/^\/(?:author|category)\//.test(route)||route.startsWith('/blog/page/')){
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal – Pure Divine Energy</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://puredivineenergy.com/blog/"><meta http-equiv="refresh" content="0; url=/blog/"></head><body><p>This article has been retired. <a href="/blog/">Visit the journal</a>.</p></body></html>';
   }
   // Normalize existing same-site canonical URLs without changing their target path.
@@ -146,7 +147,7 @@ for(const file of files){if(!file.endsWith('.html'))continue;
   // Keep the shared interaction bundle fresh after each visual update without
   // requiring visitors to manually clear their browser cache.
   html=html.replace(/src=(["'])\/assets\/scripts\/frontend\.js(?:\?[^"']*)?\1/gi,'src="/assets/scripts/frontend.js?v=benefits-motion-20261205"');
-  html=html.replace(/href=(["'])\/assets\/styles\/frontend\.css(?:\?[^"']*)?\1/gi,'href="/assets/styles/frontend.css?v=journal-20261207"');
+  html=html.replace(/href=(["'])\/assets\/styles\/frontend\.css(?:\?[^"']*)?\1/gi,'href="/assets/styles/frontend.css?v=journal-refresh-20261207"');
   html=html.replace('</head>',`${seoMarkup(html,route)}\n<meta name="site-base" content="${base}">\n</head>`);
   if(!html.includes('data-pde-tracking'))html=html.replace('</body>','<script type="module" src="/assets/scripts/tracking.js" data-pde-tracking></script>\n<script type="module" src="/assets/scripts/icons.js?v=2" data-pde-icons></script>\n</body>');
   html=html.replace(/(<body\b[\s\S]*?<\/body>)/i,body=>body.split(/(<[^>]+>)/).map(part=>part.startsWith('<')?part:part.replaceAll('💫','<img class="emoji" draggable="false" role="img" alt="💫" src="/assets/icons/sparkle.svg">')).join(''));
