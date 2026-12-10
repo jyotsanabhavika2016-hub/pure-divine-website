@@ -29,7 +29,7 @@ for(const item of entries){
 const coverImages=[
   {src:'blog-wellness-practices.png',alt:'A welcoming wellness space for conversation and reflection'},
   {src:'blog-27-day-healing-journey.png',alt:'A person enjoying a quiet moment outdoors'},
-  {src:'golden-wellness-singing-bowl.png',alt:'A peaceful space with a singing bowl and warm light'},
+  {src:'blog-advance-prana-energy.png',alt:'An artistic illustration of hands and a glowing light'},
   {src:'blog-wellness-room.png',alt:'A quiet room prepared for a wellness session'}
 ];
 const cards=entries.map((item,index)=>{const cover=coverImages[index]||coverImages[0];return `<article class="journal-card" data-category="${item.category||(index===0?'getting-started':'wellbeing')}"><a href="/blog/${item.slug}/"><img src="/assets/pde/${cover.src}" alt="${escape(cover.alt)}" loading="lazy" decoding="async"><div class="journal-card__body"><span class="journal-kicker">${item.label||(index===0?'GETTING STARTED':'WELLBEING')} · ${(item.readingTime||'12–15 min read').toUpperCase()}</span><h2>${escape(item.title)}</h2><p>${escape(item.description)}</p><span class="journal-card__link">Read article <span aria-hidden="true">↗</span></span></div></a></article>`}).join('');
