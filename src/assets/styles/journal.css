@@ -235,3 +235,19 @@
 .journal-edition__intro>a{align-items:center;border-radius:999px;padding:13px 20px;box-shadow:0 8px 25px #00152b30}
 .journal-edition__intro>a span{font-size:17px}
 @media(max-width:700px){.journal-index .journal-edition__intro h1{font-size:clamp(39px,9vw,52px);margin:16px 0}.journal-index .journal-edition__intro p{font-size:16px;line-height:1.6}.journal-edition__intro>a{margin-top:20px}}
+
+/* Soft depth for the journal reading shelf. */
+.journal-index .journal-index__hero{background:radial-gradient(ellipse at 15% 0%,#234c77 0%,transparent 48%),linear-gradient(125deg,#102f55,#0a2445 72%,#103254)}
+.journal-edition__reading{perspective:1000px}
+.journal-edition__article{position:relative;overflow:hidden;border-radius:13px;background:linear-gradient(115deg,#fffaf2,#f3ead9);box-shadow:0 12px 25px #03162945,inset 0 1px 0 #fff;transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.journal-edition__thumb{height:100%;min-height:96px;border-radius:7px;isolation:isolate}
+.journal-edition__thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#f8f0e580);pointer-events:none}
+.journal-edition__thumb img{height:100%;min-height:96px}
+.journal-edition__copy{transform:translateZ(12px)}
+.journal-edition__arrow{background:#fff9ee;box-shadow:0 3px 8px #b6832a24;transform:translateZ(16px);transition:transform .3s ease,background .3s ease}
+.journal-edition__article:hover,.journal-edition__article:focus-visible{transform:translateY(-3px) rotateX(2deg) rotateY(-2deg);box-shadow:0 20px 35px #02142970,inset 0 1px 0 #fff}
+.journal-edition__article:hover .journal-edition__arrow{transform:translateZ(16px) translate(2px,-2px);background:#f4ddaa}
+.journal-edition__intro>a{transition:transform .3s ease,box-shadow .3s ease,background .3s ease}
+.journal-edition__intro>a:hover{box-shadow:0 12px 25px #010d1e55;transform:translateY(-3px)}
+@media(max-width:700px){.journal-edition__thumb,.journal-edition__thumb img{min-height:82px}.journal-edition__article:hover,.journal-edition__article:focus-visible{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.journal-edition__article,.journal-edition__arrow,.journal-edition__intro>a{animation:none;transition:none}.journal-edition__article:hover,.journal-edition__article:focus-visible,.journal-edition__intro>a:hover{transform:none}.journal-edition__article:hover .journal-edition__arrow{transform:translateZ(16px)}}
