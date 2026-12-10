@@ -148,7 +148,7 @@ for(const file of files){if(!file.endsWith('.html'))continue;
   // requiring visitors to manually clear their browser cache.
   html=html.replace(/src=(["'])\/assets\/scripts\/frontend\.js(?:\?[^"']*)?\1/gi,'src="/assets/scripts/frontend.js?v=benefits-motion-20261205"');
   html=html.replace(/href=(["'])\/assets\/styles\/frontend\.css(?:\?[^"']*)?\1/gi,'href="/assets/styles/frontend.css?v=journal-refresh-20261207"');
-  html=html.replace('</head>',`${seoMarkup(html,route)}\n<meta name="site-base" content="${base}">\n</head>`);
+  html=html.replace('</head>',`<link rel="stylesheet" href="/assets/styles/mobile.css?v=20261210">\n${seoMarkup(html,route)}\n<meta name="site-base" content="${base}">\n</head>`);
   if(!html.includes('data-pde-tracking'))html=html.replace('</body>','<script type="module" src="/assets/scripts/tracking.js" data-pde-tracking></script>\n<script type="module" src="/assets/scripts/icons.js?v=2" data-pde-icons></script>\n</body>');
   html=html.replace(/(<body\b[\s\S]*?<\/body>)/i,body=>body.split(/(<[^>]+>)/).map(part=>part.startsWith('<')?part:part.replaceAll('💫','<img class="emoji" draggable="false" role="img" alt="💫" src="/assets/icons/sparkle.svg">')).join(''));
   const destination=path.join(output,relative);

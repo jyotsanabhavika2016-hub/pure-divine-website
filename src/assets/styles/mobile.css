@@ -1,0 +1,14 @@
+/* Shared small-screen safeguards for pages using different site templates. */
+@media (max-width: 700px) {
+  img, video, canvas, iframe { max-width: 100%; }
+  img, video { height: auto; }
+  pre { max-width: 100%; overflow-x: auto; }
+  input, select, textarea { max-width: 100%; font-size: 16px; }
+  .pde-shell, .journal-wrap { max-width: calc(100% - 32px); }
+  .pde-footer-grid > *, .pde-header-bar > *, .journal-edition__grid > *,
+  .journal-post__hero-grid > *, .journal-list > * { min-width: 0; }
+  .pde-footer-contact a, .journal-prose a { overflow-wrap: anywhere; }
+  #pde-chat-launcher { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  #pde-chat-widget { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+  .journal-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+}
