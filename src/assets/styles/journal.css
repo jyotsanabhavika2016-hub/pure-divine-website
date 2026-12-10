@@ -262,3 +262,19 @@
 /* Calm editorial background, with contrast preserved for reading. */
 .journal-index .journal-index__hero{background-image:linear-gradient(100deg,rgba(8,31,61,.93),rgba(8,31,61,.86)),url('/assets/pde/blog-wellness-room.png');background-size:cover;background-position:center 55%;background-repeat:no-repeat;background-color:#0a2445}
 @media(max-width:700px){.journal-index .journal-index__hero{background-image:linear-gradient(rgba(8,31,61,.92),rgba(8,31,61,.9)),url('/assets/pde/blog-wellness-room.png');background-position:center}}
+
+/* Reading cards */
+.journal-edition__reading-head{align-items:center;border-color:#e8ca8a65;padding-bottom:14px;letter-spacing:.17em}
+.journal-edition__article{grid-template-columns:clamp(112px,11vw,148px) minmax(0,1fr) 38px;gap:clamp(16px,2vw,24px);align-items:stretch;margin-top:14px;padding:10px 14px 10px 10px;border:1px solid #e8c989a6!important;border-radius:16px;background:linear-gradient(125deg,#fffdf9,#f5ebda);box-shadow:0 12px 28px #06172c59,inset 0 1px #fff}
+.journal-edition__thumb{min-height:142px;border-radius:10px}
+.journal-edition__thumb img{min-height:142px;width:100%;height:100%;object-fit:cover}
+.journal-edition__thumb::after{background:linear-gradient(90deg,transparent 75%,#f8f0e545)}
+.journal-edition__copy{align-content:center;gap:7px;padding:7px 0}
+.journal-edition__copy small{color:#96620b;font-size:10px;letter-spacing:.12em}
+.journal-edition__copy strong{color:#10345d;font-size:clamp(23px,2vw,29px);line-height:1.13}
+.journal-edition__copy>span{color:#50667d;font-size:14px;line-height:1.5}
+.journal-edition__copy::after{content:"READ ARTICLE";margin-top:5px;color:#94620a;font-size:10px;font-weight:800;letter-spacing:.1em}
+.journal-edition__arrow{align-self:center;justify-self:center;width:34px;height:34px;background:#fff9ed;color:#9b680f}
+.journal-edition__article:hover,.journal-edition__article:focus-visible{border-color:#f0cf88!important}
+@media(max-width:700px){.journal-edition__article{grid-template-columns:88px minmax(0,1fr) 29px;gap:12px;padding:8px 10px 8px 8px;border-radius:13px}.journal-edition__thumb,.journal-edition__thumb img{min-height:112px}.journal-edition__copy{gap:5px}.journal-edition__copy strong{font-size:clamp(20px,5vw,25px)}.journal-edition__copy>span{font-size:12px;line-height:1.45}.journal-edition__arrow{width:28px;height:28px}.journal-edition__copy::after{font-size:9px}}
+@media(max-width:380px){.journal-edition__article{grid-template-columns:72px minmax(0,1fr) 24px;gap:9px}.journal-edition__thumb,.journal-edition__thumb img{min-height:105px}.journal-edition__copy strong{font-size:19px}.journal-edition__arrow{width:24px;height:24px}}
