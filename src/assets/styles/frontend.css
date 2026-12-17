@@ -222,7 +222,7 @@ h1,h2,h3,h4,h5,h6,.pde-recognition-card span,.pde-speaking-copy h2,.pde-home-quo
     height:48.8vw!important;
     min-height:0!important;
     padding:0!important;
-    background:#fff7e8 url("/assets/pde/hero-reference-hero.png") center top/100% auto no-repeat!important;
+    background:#fff7e8 url("/assets/pde/hero-reference-hero-optimized.webp") center top/100% auto no-repeat!important;
   }
   .pde-hero-refresh::before{display:none}
   .pde-hero-refresh::after{display:none}
@@ -303,7 +303,7 @@ h1,h2,h3,h4,h5,h6,.pde-recognition-card span,.pde-speaking-copy h2,.pde-home-quo
 
 /* Requested restoration: desktop uses the earlier supplied reference composition. */
 @media(min-width:961px){
-  .pde-home-main>.pde-hero-refresh{height:48.8vw!important;min-height:0!important;padding:0!important;background:#fff7e8 url("/assets/pde/hero-reference-hero.png") center top/100% auto no-repeat!important}
+  .pde-home-main>.pde-hero-refresh{height:48.8vw!important;min-height:0!important;padding:0!important;background:#fff7e8 url("/assets/pde/hero-reference-hero-optimized.webp") center top/100% auto no-repeat!important}
   .pde-home-main>.pde-hero-refresh::before{position:absolute!important;z-index:2!important;top:34.6vw!important;left:3.2%!important;display:block!important;width:43%!important;height:9.2vw!important;border:0!important;border-radius:0!important;background:radial-gradient(ellipse 30% 76% at 16% 50%,#fff0d1 0 78%,transparent 100%),radial-gradient(ellipse 30% 76% at 50% 50%,#fff0d1 0 78%,transparent 100%),radial-gradient(ellipse 30% 76% at 84% 50%,#fff0d1 0 78%,transparent 100%)!important;box-shadow:none!important;content:""!important}
   .pde-home-main>.pde-hero-refresh::after{display:none!important}
   .pde-home-main>.pde-hero-refresh .pde-shell{height:100%!important}
