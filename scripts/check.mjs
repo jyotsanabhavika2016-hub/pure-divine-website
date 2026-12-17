@@ -20,6 +20,16 @@ async function checkReference(raw,file,base){
 }
 for(const file of htmlFiles){
   const html=await fs.readFile(file,'utf8');const base=html.match(/name="site-base" content="([^"]+)"/)?.[1]||'/';
+  const page=path.relative(root,file).split(path.sep).join('/');
+  const indexable=!/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*noindex/i.test(html);
+  if(!/<meta\b[^>]*\bname=["']viewport["']/i.test(html))failures.push({file:page,reference:'Missing mobile viewport'});
+  if(indexable){
+    const route=page==='index.html'?'/':`/${page.replace(/index\.html$/,'')}`;
+    const canonicals=[...html.matchAll(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["']/gi)];
+    if(canonicals.length!==1||canonicals[0][1]!==`https://puredivineenergy.com${route}`)failures.push({file:page,reference:'Missing or incorrect canonical URL'});
+    const withoutComments=html.replace(/<!--[\s\S]*?-->/g,'');
+    if([...withoutComments.matchAll(/<h1\b/gi)].length!==1)failures.push({file:page,reference:'Page needs exactly one main heading'});
+  }
   if(!/<meta\s+name=["']description["']/i.test(html))failures.push({file:path.relative(root,file),reference:'Missing meta description'});
   if(!/<meta\s+property=["']og:title["']/i.test(html))failures.push({file:path.relative(root,file),reference:'Missing Open Graph title'});
   if(html.includes('<!-- include:'))failures.push({file:path.relative(root,file),reference:'Unresolved partial'});

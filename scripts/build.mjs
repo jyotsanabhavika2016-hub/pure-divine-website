@@ -18,6 +18,14 @@ const pageDescriptions={
   '/refund-policy/':'Read the Pure Divine Energy refund policy.',
   '/disclaimer/':'Read the Pure Divine Energy wellness and website disclaimer.'
 };
+const pageTitles={
+  '/':'Reiki Healing & Courses in Jaipur | Pure Divine Energy',
+  '/about/':'About Jyotsana Jain | Pure Divine Energy',
+  '/services/':'Reiki & Wellness Services | Pure Divine Energy',
+  '/contact/':'Contact Pure Divine Energy | Jaipur Reiki Centre',
+  '/faq/':'Reiki & Course FAQs | Pure Divine Energy',
+  '/blog/':'Reiki & Wellbeing Journal | Pure Divine Energy'
+};
 const courseData={
   '/learn/package/reiki-level-1/':{name:'Reiki Level 1',price:'5111',description:'Begin your Reiki journey with essential healing principles, self-practice and spiritual awareness.'},
   '/learn/package/reiki-level-2/':{name:'Reiki Level 2',price:'7111',description:'Deepen your Reiki study through symbols, distance healing and more confident practice.'},
@@ -42,7 +50,8 @@ function seoMarkup(html,route){
   const canonical=`${siteOrigin}${route}`;
   const noIndex=noIndexRoutes.some(prefix=>route.startsWith(prefix));
   const derived=`Explore ${title.replace(/\s*[–-]\s*Pure Divine Energy\s*$/i,'')} with Pure Divine Energy Healing Centre in Jaipur.`;
-  const description=pageDescriptions[route]||derived;
+  const existingDescription=html.match(/<meta\b[^>]*\bname=["']description["'][^>]*\bcontent=(["'])(.*?)\1[^>]*>/i)?.[2];
+  const description=existingDescription?stripTags(existingDescription).replaceAll('&quot;','"').replaceAll('&#39;',"'"):pageDescriptions[route]||derived;
   const additions=[];
   if(!/<meta\s+name=["']description["']/i.test(html))additions.push(`<meta name="description" content="${escapeAttribute(description)}">`);
   if(!/<link\s+rel=["']canonical["']/i.test(html)&&!noIndex)additions.push(`<link rel="canonical" href="${canonical}">`);
@@ -50,7 +59,7 @@ function seoMarkup(html,route){
   if(!/<meta\s+property=["']og:title["']/i.test(html)){
     additions.push(`<meta property="og:title" content="${escapeAttribute(title)}">`);
     additions.push(`<meta property="og:description" content="${escapeAttribute(description)}">`);
-    additions.push(`<meta property="og:type" content="${route==='/'?'website':'article'}">`);
+    additions.push(`<meta property="og:type" content="${route.startsWith('/blog/')&&route!=='/blog/'?'article':'website'}">`);
     additions.push(`<meta property="og:url" content="${canonical}">`);
     additions.push(`<meta property="og:site_name" content="Pure Divine Energy">`);
     additions.push(`<meta property="og:image" content="${siteOrigin}/assets/pde/pure-divine-energy-logo.jpeg">`);
@@ -113,6 +122,7 @@ for(const file of files){if(!file.endsWith('.html'))continue;
   for(const include of includes){html=html.replace(include[0],await fs.readFile(path.join(source,'partials',include[1]),'utf8'))}
   const relative=path.relative(path.join(source,'pages'),file);
   const route='/'+relative.split(path.sep).join('/').replace(/index\.html$/,'');
+  if(pageTitles[route])html=html.replace(/<title>[\s\S]*?<\/title>/i,`<title>${escapeAttribute(pageTitles[route])}</title>`);
   // Retire the old post and archive pages while preserving their existing URLs.
   const bodyClass=html.match(/<body\b[^>]*\bclass=["']([^"']*)["']/i)?.[1]?.split(/\s+/)||[];
   if(bodyClass.includes('single-post')||/^\/(?:author|category)\//.test(route)||route.startsWith('/blog/page/')){
@@ -148,7 +158,7 @@ for(const file of files){if(!file.endsWith('.html'))continue;
   // requiring visitors to manually clear their browser cache.
   html=html.replace(/src=(["'])\/assets\/scripts\/frontend\.js(?:\?[^"']*)?\1/gi,'src="/assets/scripts/frontend.js?v=benefits-motion-20261205"');
   html=html.replace(/href=(["'])\/assets\/styles\/frontend\.css(?:\?[^"']*)?\1/gi,'href="/assets/styles/frontend.css?v=journal-refresh-20261207"');
-  html=html.replace('</head>',`<link rel="stylesheet" href="/assets/styles/mobile.css?v=20261210">\n${seoMarkup(html,route)}\n<meta name="site-base" content="${base}">\n</head>`);
+  html=html.replace('</head>',`<link rel="stylesheet" href="/assets/styles/mobile.css?v=20261217">\n${seoMarkup(html,route)}\n<meta name="site-base" content="${base}">\n</head>`);
   if(!html.includes('data-pde-tracking'))html=html.replace('</body>','<script type="module" src="/assets/scripts/tracking.js" data-pde-tracking></script>\n<script type="module" src="/assets/scripts/icons.js?v=2" data-pde-icons></script>\n</body>');
   html=html.replace(/(<body\b[\s\S]*?<\/body>)/i,body=>body.split(/(<[^>]+>)/).map(part=>part.startsWith('<')?part:part.replaceAll('💫','<img class="emoji" draggable="false" role="img" alt="💫" src="/assets/icons/sparkle.svg">')).join(''));
   const destination=path.join(output,relative);

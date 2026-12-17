@@ -8,7 +8,17 @@
   .pde-footer-grid > *, .pde-header-bar > *, .journal-edition__grid > *,
   .journal-post__hero-grid > *, .journal-list > * { min-width: 0; }
   .pde-footer-contact a, .journal-prose a { overflow-wrap: anywhere; }
+  .pde-mobile-panel { max-height: calc(100dvh - 70px); overflow-y: auto; overscroll-behavior: contain; }
+  .pde-mobile-menu-list a { min-height: 44px; }
+  .pde-site-header .pde-header-cta { min-height: 44px !important; }
+  .journal-edition__intro, .journal-edition__reading, .journal-prose { overflow-wrap: break-word; }
+  .journal-edition__article { min-width: 0; }
+  .journal-edition__copy { min-width: 0; }
   #pde-chat-launcher { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
   #pde-chat-widget { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
   .journal-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+}
+@media (max-width: 360px) {
+  /* The same booking link remains available inside the mobile menu. */
+  .pde-site-header .pde-header-cta { display: none !important; }
 }

@@ -260,8 +260,8 @@
 @media(max-width:700px){.journal-index .journal-index__hero::before{height:12px}.journal-index .journal-index__hero::after{height:26px}}
 
 /* Calm editorial background, with contrast preserved for reading. */
-.journal-index .journal-index__hero{background-image:linear-gradient(100deg,rgba(8,31,61,.93),rgba(8,31,61,.86)),url('/assets/pde/blog-wellness-room.png');background-size:cover;background-position:center 55%;background-repeat:no-repeat;background-color:#0a2445}
-@media(max-width:700px){.journal-index .journal-index__hero{background-image:linear-gradient(rgba(8,31,61,.92),rgba(8,31,61,.9)),url('/assets/pde/blog-wellness-room.png');background-position:center}}
+.journal-index .journal-index__hero{background-image:linear-gradient(100deg,rgba(8,31,61,.93),rgba(8,31,61,.86)),url('/assets/pde/blog-wellness-room-mobile.webp');background-size:cover;background-position:center 55%;background-repeat:no-repeat;background-color:#0a2445}
+@media(max-width:700px){.journal-index .journal-index__hero{background-image:linear-gradient(rgba(8,31,61,.92),rgba(8,31,61,.9)),url('/assets/pde/blog-wellness-room-mobile.webp');background-position:center}}
 
 /* Reading cards */
 .journal-edition__reading-head{align-items:center;border-color:#e8ca8a65;padding-bottom:14px;letter-spacing:.17em}
