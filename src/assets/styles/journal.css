@@ -278,3 +278,8 @@
 .journal-edition__article:hover,.journal-edition__article:focus-visible{border-color:#f0cf88!important}
 @media(max-width:700px){.journal-edition__article{grid-template-columns:88px minmax(0,1fr) 29px;gap:12px;padding:8px 10px 8px 8px;border-radius:13px}.journal-edition__thumb,.journal-edition__thumb img{min-height:112px}.journal-edition__copy{gap:5px}.journal-edition__copy strong{font-size:clamp(20px,5vw,25px)}.journal-edition__copy>span{font-size:12px;line-height:1.45}.journal-edition__arrow{width:28px;height:28px}.journal-edition__copy::after{font-size:9px}}
 @media(max-width:380px){.journal-edition__article{grid-template-columns:72px minmax(0,1fr) 24px;gap:9px}.journal-edition__thumb,.journal-edition__thumb img{min-height:105px}.journal-edition__copy strong{font-size:19px}.journal-edition__arrow{width:24px;height:24px}}
+
+/* Keep the journal and article content close to the preceding section. */
+.journal-index .journal-articles{padding-top:40px;padding-bottom:52px}
+.journal-post .journal-post__layout{padding-top:32px;padding-bottom:52px}
+@media(max-width:700px){.journal-index .journal-articles{padding-top:28px;padding-bottom:40px}.journal-post .journal-post__layout{padding-top:22px;padding-bottom:40px}}

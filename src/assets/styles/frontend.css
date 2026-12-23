@@ -3409,26 +3409,28 @@ body .pde-benefits-section .pde-benefit-card li::before{position:absolute;top:.6
 @media(max-width:760px){body .pde-benefits-section .pde-section-head{margin-bottom:26px!important}body .pde-benefits-section .pde-benefit-card,body .pde-benefits-section .pde-benefit-card.pde-dark-surface{min-height:0!important;padding:25px!important}body .pde-benefits-section .pde-benefit-card::after{top:28px;right:25px}body .pde-benefits-section .pde-benefit-card .pde-benefit-icon{width:58px!important;height:58px!important;margin-bottom:19px!important}}
 
 /* Balanced spacing between the main content sections. */
-body .pde-home-main>.pde-section{padding-top:40px!important;padding-bottom:40px!important}
-body .pde-home-main>.pde-section+.pde-section{padding-top:30px!important}
-body .pde-home-main>.pde-benefits-section{padding-top:40px!important;padding-bottom:40px!important}
-body .pde-home-main>.pde-section .pde-section-head{margin-bottom:28px!important}
-body.pde-faq-page .pde-faq-main>.pde-faq-section{padding-top:28px!important;padding-bottom:28px!important}
-body.pde-faq-page .pde-faq-main>.pde-faq-section+.pde-faq-section{padding-top:12px!important}
-body .pde-courses-page .pde-course-refresh__catalogue{padding-top:48px!important;padding-bottom:40px!important}
-body .pde-courses-page .pde-course-refresh__help{padding-bottom:42px!important}
-body .pde-sv2>section:not(.pde-sv2-hero){padding-top:36px!important;padding-bottom:36px!important}
-body .pde-contact-v2 .pde-contact-faq{padding-top:22px!important;padding-bottom:42px!important}
+body .pde-home-main>.pde-section{padding-top:30px!important;padding-bottom:30px!important}
+body .pde-home-main>.pde-section+.pde-section{padding-top:22px!important}
+body .pde-home-main>.pde-benefits-section{padding-top:30px!important;padding-bottom:30px!important}
+body .pde-home-main>.pde-section .pde-section-head{margin-bottom:24px!important}
+body .pde-home-main>#courses-list{padding-top:24px!important;padding-bottom:18px!important}
+body.pde-faq-page .pde-faq-main>.pde-faq-section{padding-top:22px!important;padding-bottom:22px!important}
+body.pde-faq-page .pde-faq-main>.pde-faq-section+.pde-faq-section{padding-top:10px!important}
+body .pde-courses-page .pde-course-refresh__catalogue{padding-top:36px!important;padding-bottom:30px!important}
+body .pde-courses-page .pde-course-refresh__help{padding-bottom:32px!important}
+body .pde-sv2>section:not(.pde-sv2-hero){padding-top:28px!important;padding-bottom:28px!important}
+body .pde-contact-v2 .pde-contact-faq{padding-top:18px!important;padding-bottom:32px!important}
 @media(max-width:760px){
-  body .pde-home-main>.pde-section,body .pde-home-main>.pde-benefits-section{padding-top:32px!important;padding-bottom:32px!important}
-  body .pde-home-main>.pde-section+.pde-section{padding-top:22px!important}
-  body .pde-home-main>.pde-section .pde-section-head{margin-bottom:22px!important}
-  body.pde-faq-page .pde-faq-main>.pde-faq-section{padding-top:20px!important;padding-bottom:20px!important}
+  body .pde-home-main>.pde-section,body .pde-home-main>.pde-benefits-section{padding-top:24px!important;padding-bottom:24px!important}
+  body .pde-home-main>.pde-section+.pde-section{padding-top:16px!important}
+  body .pde-home-main>.pde-section .pde-section-head{margin-bottom:20px!important}
+  body .pde-home-main>#courses-list{padding-top:20px!important;padding-bottom:16px!important}
+  body.pde-faq-page .pde-faq-main>.pde-faq-section{padding-top:16px!important;padding-bottom:16px!important}
   body.pde-faq-page .pde-faq-main>.pde-faq-section+.pde-faq-section{padding-top:8px!important}
-  body .pde-courses-page .pde-course-refresh__catalogue{padding-top:34px!important;padding-bottom:30px!important}
-  body .pde-courses-page .pde-course-refresh__help{padding-bottom:32px!important}
-  body .pde-sv2>section:not(.pde-sv2-hero){padding-top:26px!important;padding-bottom:26px!important}
-  body .pde-contact-v2 .pde-contact-faq{padding-top:16px!important;padding-bottom:32px!important}
+  body .pde-courses-page .pde-course-refresh__catalogue{padding-top:26px!important;padding-bottom:24px!important}
+  body .pde-courses-page .pde-course-refresh__help{padding-bottom:24px!important}
+  body .pde-sv2>section:not(.pde-sv2-hero){padding-top:22px!important;padding-bottom:22px!important}
+  body .pde-contact-v2 .pde-contact-faq{padding-top:14px!important;padding-bottom:24px!important}
 }
 
 /* Booking enquiry: a clear, honest request flow while live scheduling is prepared. */
