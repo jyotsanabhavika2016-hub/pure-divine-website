@@ -1,0 +1,87 @@
+/* Pure Divine Energy: shared editorial design system. */
+:root{
+  --pde-design-ink:#102f54;
+  --pde-design-deep:#092647;
+  --pde-design-gold:#a96d0a;
+  --pde-design-gold-light:#f0ce83;
+  --pde-design-paper:#fbf8f1;
+  --pde-design-muted:#52677e;
+  --pde-design-line:#e5d6ba;
+  --pde-design-shadow:0 14px 36px rgba(20,40,64,.08);
+  --pde-design-radius:20px;
+}
+html{scroll-padding-top:90px}
+body :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #b87e1d!important;outline-offset:3px!important}
+body :is(button,summary){cursor:pointer}
+body .pde-shell{width:min(100% - 48px,1180px)}
+
+/* Header and navigation are shared across the website. */
+body .pde-site-header{background:#fffdf8!important;border-bottom:1px solid #e9ddc9!important;box-shadow:0 4px 20px rgba(22,42,63,.05)!important}
+body .pde-site-header .pde-menu .menu-link{color:var(--pde-design-ink)!important;font-weight:650!important}
+body .pde-site-header .pde-menu .menu-link:hover,body .pde-site-header .pde-menu .current-menu-item .menu-link{color:#9c670b!important}
+body .pde-site-header .pde-header-cta{background:var(--pde-design-ink)!important;border-color:var(--pde-design-ink)!important;color:#fff!important;box-shadow:none!important}
+body .pde-site-header .pde-header-cta:hover{background:#184875!important}
+
+/* Homepage opening: real text, meaningful actions and a responsive portrait. */
+.pde-editorial-hero{position:relative;overflow:hidden;padding:clamp(42px,6vw,80px) 0;background:linear-gradient(100deg,rgba(251,248,241,.98) 5%,rgba(251,248,241,.94) 60%,rgba(251,248,241,.76)),url('/assets/pde/blog-27-day-healing-journey-mobile.webp') center/cover no-repeat;color:var(--pde-design-ink)}
+.pde-editorial-hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.72fr);gap:clamp(38px,7vw,100px);align-items:center}
+.pde-editorial-hero__copy{max-width:650px;min-width:0}
+.pde-editorial-hero__eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:#8c5b08;font-size:11px;font-weight:800;letter-spacing:.16em}
+.pde-editorial-hero__eyebrow::before{content:"";width:30px;height:1px;background:#a96d0a}
+.pde-editorial-hero h1{max-width:13ch;margin:0;color:var(--pde-design-ink);font-family:var(--pde-display,Georgia,serif);font-size:clamp(48px,5.8vw,78px);font-weight:500;line-height:1.04;letter-spacing:-.035em}
+.pde-editorial-hero h1 em{display:block;color:#a66f16;font-weight:500}
+.pde-editorial-hero__lead{max-width:52ch;margin:22px 0 0;color:#435a71;font-size:clamp(16px,1.4vw,18px);line-height:1.65}
+.pde-editorial-hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pde-editorial-button{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:50px;padding:12px 21px;border:1px solid var(--pde-design-ink);border-radius:999px;font-size:14px;font-weight:750;text-decoration:none;transition:background .2s ease,box-shadow .2s ease}
+.pde-editorial-button--primary{background:var(--pde-design-ink);color:#fff!important}.pde-editorial-button--primary:hover{background:#194873;box-shadow:0 8px 20px #102f542b}
+.pde-editorial-button--secondary{background:#fffcf6;color:var(--pde-design-ink)!important}.pde-editorial-button--secondary:hover{background:#f4e8d1}
+.pde-editorial-hero__note{margin:26px 0 0;color:#596c7f;font-size:13px;line-height:1.6}.pde-editorial-hero__note span{padding:0 6px;color:#a96d0a}
+.pde-editorial-hero__stats{display:flex;flex-wrap:wrap;gap:18px 28px;margin:22px 0 0;padding:18px 0 0;border-top:1px solid #dccbad;list-style:none}
+.pde-editorial-hero__stats li{display:grid;gap:3px}.pde-editorial-hero__stats strong{color:var(--pde-design-ink);font-size:19px;line-height:1.1}.pde-editorial-hero__stats span{color:#52677e;font-size:12px}
+.pde-editorial-hero__portrait{position:relative;isolation:isolate;width:min(100%,390px);margin:0;justify-self:end;padding:9px;border:1px solid #d6b875;border-radius:180px 180px 22px 22px;background:#fffaf1;box-shadow:0 22px 50px rgba(54,44,27,.16)}
+.pde-editorial-hero__portrait img{display:block;width:100%;height:auto;aspect-ratio:4/4.6;object-fit:cover;object-position:center 30%;border-radius:170px 170px 14px 14px}
+.pde-editorial-hero__portrait figcaption{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:16px 12px 8px;color:var(--pde-design-ink)}
+.pde-editorial-hero__portrait figcaption>span{grid-column:1/-1;color:#98630d;font-size:10px;font-weight:800;letter-spacing:.12em}
+.pde-editorial-hero__portrait figcaption strong{font-family:var(--pde-display,Georgia,serif);font-size:26px;font-weight:500;line-height:1.1}
+.pde-editorial-hero__portrait figcaption a{color:var(--pde-design-ink);font-size:12px;font-weight:750;text-decoration:none;white-space:nowrap}
+
+/* Repeated surfaces and controls keep a consistent visual rhythm. */
+body :is(.pde-home-main,.pde-page-shell,.pde-sv2,.pde-courses-page,.pde-contact-v2,.pde-faq-page,.pde-journal-page) :is(.pde-btn,.pde-course-refresh__button,.journal-hero-link){min-height:48px}
+body .pde-home-main .pde-section-head h2,body .pde-sv2-section-head h2,body .pde-course-refresh__section-head h2,body.pde-faq-page h2,body .journal-articles-head h2{letter-spacing:-.025em;line-height:1.1}
+body .pde-home-main :is(.pde-benefit-card,.pde-hero-promise,.pde-guidance-video-card,.pde-recognition-card),
+body .pde-courses-page .pde-course-refresh__card,body .pde-page-shell :is(.pde-page-card,.pde-side-panel,.pde-mini-card),
+body .pde-sv2 :is(.pde-sv2-category-card,.pde-sv2-service-row),body .pde-contact-v2 .pde-v2-form-panel,
+body.pde-faq-page .pde-faq-list details,body.pde-journal-page .journal-card{border-radius:var(--pde-design-radius)!important;box-shadow:var(--pde-design-shadow)!important}
+body .pde-home-main .pde-section-head p,body .pde-course-refresh__section-head p,body .journal-articles-head p{line-height:1.65}
+body.pde-journal-page .journal-card__body{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+body.pde-journal-page .journal-card h2{line-height:1.15}
+body.pde-journal-page .journal-card__link{margin-top:auto;padding-top:18px}
+body .pde-site-footer a:focus-visible{outline-color:#f0ce83!important}
+body .pde-course-refresh__hero{background:linear-gradient(120deg,#092647,#173f68)!important}
+body .pde-course-refresh__route,body.pde-faq-page .pde-faq-hero-note{border-radius:24px!important}
+body .pde-course-refresh__route-heading,body .pde-sv2-section-head h2,body .pde-page-shell .pde-page-content h2{letter-spacing:-.025em}
+body .pde-sv2 .pde-sv2-service-row,body .pde-courses-page .pde-course-refresh__card{overflow:hidden}
+body.pde-faq-page .pde-faq-list summary{min-height:52px}
+body.pde-journal-page .journal-filters input:focus-visible,body.pde-journal-page .journal-filters select:focus-visible{outline-offset:3px}
+
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .pde-editorial-hero__portrait{transition:box-shadow .25s ease}
+  .pde-editorial-hero__portrait:hover{box-shadow:0 26px 55px rgba(54,44,27,.2)}
+}
+
+@media(max-width:900px){.pde-editorial-hero__grid{grid-template-columns:minmax(0,1fr) minmax(240px,.75fr);gap:32px}.pde-editorial-hero h1{font-size:clamp(43px,6vw,62px)}}
+@media(max-width:700px){
+  body .pde-shell{width:calc(100% - 32px)}
+  .pde-editorial-hero{padding:38px 0 42px}
+  .pde-editorial-hero__grid{grid-template-columns:1fr;gap:26px}
+  .pde-editorial-hero h1{max-width:14ch;font-size:clamp(41px,10vw,54px)}
+  .pde-editorial-hero__lead{margin-top:16px;font-size:16px}
+  .pde-editorial-hero__actions{margin-top:22px;gap:10px}
+  .pde-editorial-button{flex:1 1 180px}
+  .pde-editorial-hero__note{margin-top:18px}
+  .pde-editorial-hero__portrait{width:min(100%,340px);justify-self:center}
+  .pde-editorial-hero__portrait img{aspect-ratio:4/3.3;object-position:center 35%}
+  .pde-editorial-hero__portrait figcaption strong{font-size:23px}
+}
+@media(max-width:360px){.pde-editorial-hero__actions{flex-direction:column}.pde-editorial-button{flex-basis:auto;width:100%}.pde-editorial-hero__portrait figcaption{grid-template-columns:1fr}.pde-editorial-hero__portrait figcaption a{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.pde-editorial-button{transition:none}}
