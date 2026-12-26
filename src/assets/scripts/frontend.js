@@ -238,7 +238,7 @@ if(!reduceScrollMotion){
   const sectionSelectors=[':scope > section',':scope > article',':scope > .pde-page-shell',':scope > .pde-course-hero',':scope > .pde-course-catalog'];
   // The catalogue can be several viewports tall. Hiding its whole wrapper when
   // only a small portion intersects makes its sticky navigation disappear.
-  const targets=main?[...new Set(sectionSelectors.flatMap(selector=>[...main.querySelectorAll(selector)]))].filter(element=>!element.hidden&&element.id!=='courses-list'&&!element.classList.contains('pde-editorial-hero')):[];
+  const targets=main?[...new Set(sectionSelectors.flatMap(selector=>[...main.querySelectorAll(selector)]))].filter(element=>!element.hidden&&element.id!=='courses-list'&&!element.classList.contains('pde-editorial-hero')&&!element.classList.contains('journal-articles')&&!element.classList.contains('pde-journal-section')):[];
   const childSelector='.pde-faq-list > details, .pde-course-card, .pde-service-card, .pde-benefit-card, .pde-process-step, .pde-hero-promise, .pde-contact-card, .pde-mini-card';
   for(const target of targets){
     target.classList.add('pde-scroll-reveal');
