@@ -2,6 +2,7 @@ const search = document.querySelector('#journal-search');
 const category = document.querySelector('#journal-category');
 const cards = [...document.querySelectorAll('.journal-card')];
 const empty = document.querySelector('.journal-empty');
+const results = document.querySelector('.journal-results');
 
 function filterArticles() {
   const query = search.value.trim().toLocaleLowerCase();
@@ -13,6 +14,9 @@ function filterArticles() {
     if (matches) visible++;
   }
   empty.hidden = visible > 0;
+  if (results) results.textContent = `${visible} ${visible === 1 ? 'article' : 'articles'}`;
 }
 search.addEventListener('input', filterArticles);
 category.addEventListener('change', filterArticles);
+filterArticles();
+window.addEventListener('pageshow', filterArticles);

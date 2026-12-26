@@ -85,3 +85,12 @@ body.pde-journal-page .journal-filters input:focus-visible,body.pde-journal-page
 }
 @media(max-width:360px){.pde-editorial-hero__actions{flex-direction:column}.pde-editorial-button{flex-basis:auto;width:100%}.pde-editorial-hero__portrait figcaption{grid-template-columns:1fr}.pde-editorial-hero__portrait figcaption a{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.pde-editorial-button{transition:none}}
+/* Keep recent homepage reading easy to scan, especially on phones. */
+body .pde-journal-section{padding-top:clamp(32px,4vw,54px);padding-bottom:clamp(32px,4vw,54px)}
+body .pde-journal-topics{gap:9px}
+body .pde-journal-topics .pde-journal-story{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:9px 12px;border-radius:14px;min-height:96px}
+body .pde-journal-topics .pde-journal-story img{width:76px;height:76px;min-height:0;object-fit:cover;border-radius:9px}
+body .pde-journal-topics .pde-journal-story strong{display:block;font-size:clamp(16px,1.3vw,19px);line-height:1.2}
+body .pde-journal-topics .pde-journal-story span{font-size:10px}
+body .pde-journal-topics .pde-journal-story p{display:none}
+@media(max-width:480px){body .pde-journal-topics .pde-journal-story{grid-template-columns:64px minmax(0,1fr);min-height:80px;gap:12px}body .pde-journal-topics .pde-journal-story img{width:64px;height:64px}}
