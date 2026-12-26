@@ -384,13 +384,13 @@ h1,h2,h3,h4,h5,h6,.pde-recognition-card span,.pde-speaking-copy h2,.pde-home-quo
 .pde-home-main>.pde-hero-refresh{
   background:
     linear-gradient(90deg,rgba(255,252,246,.95) 0%,rgba(255,249,239,.86) 43%,rgba(255,245,224,.38) 100%),
-    url("/assets/pde/serene-zen-stones-lotus-glow.png") center center/cover no-repeat!important;
+    url("/assets/pde/serene-zen-stones-lotus-glow.webp") center center/cover no-repeat!important;
 }
 @media(min-width:961px){
   .pde-home-main>.pde-hero-refresh{
     background:
       linear-gradient(90deg,rgba(255,252,246,.96) 0%,rgba(255,249,239,.86) 43%,rgba(255,245,224,.32) 100%),
-      url("/assets/pde/serene-zen-stones-lotus-glow.png") center center/cover no-repeat!important;
+      url("/assets/pde/serene-zen-stones-lotus-glow.webp") center center/cover no-repeat!important;
   }
 }
 
@@ -2982,7 +2982,7 @@ body.pde-faq-page #booking .pde-faq-action:hover{border-color:rgba(239,204,119,.
 @media(prefers-reduced-motion:reduce){body.pde-faq-page #booking .pde-faq-contact-actions,body.pde-faq-page #booking .pde-faq-action,body.pde-faq-page #booking .pde-faq-action::after{animation:none!important}}
 
 /* FAQ hero refresh: use the existing lotus scene softly under the navy overlay, with a more measured headline scale. */
-body.pde-faq-page .pde-faq-hero{padding:clamp(40px,5.3vw,64px) clamp(24px,5vw,64px)!important;background:radial-gradient(circle at 9% 92%,rgba(239,204,119,.13),transparent 25%),linear-gradient(96deg,rgba(7,31,69,.96) 0%,rgba(8,39,82,.91) 46%,rgba(8,39,82,.7) 100%),url("/assets/pde/serene-zen-stones-lotus-glow.png") center/cover!important}
+body.pde-faq-page .pde-faq-hero{padding:clamp(40px,5.3vw,64px) clamp(24px,5vw,64px)!important;background:radial-gradient(circle at 9% 92%,rgba(239,204,119,.13),transparent 25%),linear-gradient(96deg,rgba(7,31,69,.96) 0%,rgba(8,39,82,.91) 46%,rgba(8,39,82,.7) 100%),url("/assets/pde/serene-zen-stones-lotus-glow.webp") center/cover!important}
 body.pde-faq-page .pde-faq-hero-grid{position:relative!important;z-index:2!important;gap:clamp(32px,6vw,78px)!important}
 body.pde-faq-page .pde-faq-hero h1{max-width:12ch!important;margin:13px 0 15px!important;font-size:clamp(42px,4.75vw,62px)!important;line-height:1.04!important}
 body.pde-faq-page .pde-faq-hero>div>div>p{max-width:49ch!important;font-size:15px!important;line-height:1.62!important}
@@ -2991,7 +2991,7 @@ body.pde-faq-page .pde-faq-hero-note{border-color:rgba(239,204,119,.58)!importan
 @media(max-width:640px){body.pde-faq-page .pde-faq-hero{padding:32px 22px!important;background-position:64% center!important}body.pde-faq-page .pde-faq-hero h1{font-size:clamp(40px,10vw,52px)!important}}
 
 /* Daily affirmation refresh: one complete reflection composition instead of a sparse side panel. */
-body .pde-home-quote-band{padding:clamp(38px,5vw,62px) 0!important;background:linear-gradient(90deg,rgba(251,247,239,.96),rgba(251,247,239,.78)),url("/assets/pde/serene-zen-stones-lotus-glow.png") center/cover!important}
+body .pde-home-quote-band{padding:clamp(38px,5vw,62px) 0!important;background:linear-gradient(90deg,rgba(251,247,239,.96),rgba(251,247,239,.78)),url("/assets/pde/serene-zen-stones-lotus-glow.webp") center/cover!important}
 body .pde-affirmation-card{display:grid!important;grid-template-columns:246px minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;grid-template-areas:"intro quote" "intro ritual" "intro timer"!important;gap:14px clamp(26px,4vw,58px)!important;align-items:center!important;padding:12px!important;border:1px solid rgba(198,138,25,.38)!important;border-radius:28px!important;background:rgba(255,253,248,.92)!important;box-shadow:0 20px 42px rgba(7,31,69,.1)!important}
 body .pde-affirmation-card::before{display:none!important}
 body .pde-affirmation-intro{grid-area:intro!important;display:flex!important;min-height:100%!important;box-sizing:border-box!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:14px!important;padding:31px 28px!important;border:0!important;border-radius:20px!important;background:linear-gradient(150deg,#092653,#174682)!important;text-align:left!important}
@@ -3202,7 +3202,7 @@ body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:no
 @media(min-width:761px){body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:not([hidden]){position:sticky;top:110px}body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:nth-child(2){top:122px}body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:nth-child(3){top:134px}body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:nth-child(4){top:146px}body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:nth-child(5){top:158px}body .pde-home-main #courses-list .pde-course-selector-ready .pde-course-card:nth-child(6){top:170px}}
 
 /* Homepage design refresh: a calmer visual rhythm and a more distinctive brand presence. */
-body .pde-home-main>.pde-hero-refresh{background:linear-gradient(90deg,rgba(255,253,248,.97) 0%,rgba(255,250,240,.91) 53%,rgba(255,248,230,.76) 100%),url('/assets/pde/serene-zen-stones-lotus-glow.png') center/cover no-repeat!important}
+body .pde-home-main>.pde-hero-refresh{background:linear-gradient(90deg,rgba(255,253,248,.97) 0%,rgba(255,250,240,.91) 53%,rgba(255,248,230,.76) 100%),url('/assets/pde/serene-zen-stones-lotus-glow.webp') center/cover no-repeat!important}
 body .pde-home-main>.pde-hero-refresh .pde-home-hero-title{max-width:12ch!important;letter-spacing:-.045em!important;line-height:1.02!important}
 body .pde-home-main>.pde-hero-refresh .pde-home-hero-text{max-width:48ch!important;line-height:1.7!important}
 body .pde-home-main>.pde-hero-refresh .pde-hero-portrait{border-radius:clamp(24px,3vw,42px)!important;box-shadow:0 24px 65px rgba(7,31,69,.16)!important}

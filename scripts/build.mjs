@@ -4,6 +4,7 @@ const project=path.resolve(import.meta.dirname,'..');
 const source=path.join(project,'src');
 const output=path.join(project,process.env.OUTPUT_DIR||'dist');
 const siteOrigin='https://puredivineenergy.com';
+const serviceData=JSON.parse(await fs.readFile(path.join(source,'content','service-data.json'),'utf8'));
 const pageDescriptions={
   '/':'Pure Divine Energy Healing Centre in Jaipur offers Reiki learning, spiritual guidance and supportive wellness sessions with Jyotsana Jain.',
   '/about/':'Learn about Pure Divine Energy Healing Centre, Jyotsana Jain and the centre’s approach to Reiki learning and spiritual guidance in Jaipur.',
@@ -30,11 +31,11 @@ const courseData={
   '/learn/package/reiki-level-1/':{name:'Reiki Level 1',price:'5111',description:'Begin your Reiki journey with essential healing principles, self-practice and spiritual awareness.'},
   '/learn/package/reiki-level-2/':{name:'Reiki Level 2',price:'7111',description:'Deepen your Reiki study through symbols, distance healing and more confident practice.'},
   '/learn/package/reiki-level-3-and-master-teacher-level-4/':{name:'Reiki Level 3 and Master Teacher Level 4',price:'15111',description:'Move into advanced Reiki practice and the teacher path.'},
-  '/learn/package/ricky-grandmaster-full-course/':{name:'Reiki Grandmaster Full Course',price:'21511',description:'Explore a complete advanced learning path for deeper Reiki study and continued practice.'},
+  '/learn/package/reiki-grandmaster-full-course/':{name:'Reiki Grandmaster Full Course',price:'21511',description:'Explore a complete advanced learning path for deeper Reiki study and continued practice.'},
   '/learn/package/basic-colour-prana-healing-course/':{name:'Basic Colour Prana Healing',price:'7111',description:'Explore colour vibration, pranic principles and simple approaches to energy awareness.'},
   '/learn/package/advance-prana-energy/':{name:'Advanced Prana Energy',price:'9999',description:'Develop a deeper understanding of pranic techniques and refined energy practice.'}
 };
-const noIndexRoutes=['/author/','/category/','/verify/','/learn/checkout/','/blog/page/'];
+const noIndexRoutes=['/author/','/category/','/verify/','/learn/checkout/','/blog/page/','/learn/package/ricky-grandmaster-full-course/'];
 const escapeAttribute=value=>String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const stripTags=value=>String(value).replace(/<[^>]*>/g,' ').replace(/&#(\d+);/g,(_,code)=>String.fromCodePoint(Number(code))).replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const faqMarkup=html=>{
@@ -48,6 +49,8 @@ const faqMarkup=html=>{
 function seoMarkup(html,route){
   const title=stripTags(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'Pure Divine Energy');
   const canonical=`${siteOrigin}${route}`;
+  const articleImage=html.match(/class="journal-post__image">\s*<img[^>]*src="([^"]+)"/)?.[1];
+  const socialImage=articleImage?new URL(articleImage,siteOrigin).href:`${siteOrigin}/assets/pde/pure-divine-energy-logo.jpeg`;
   const noIndex=noIndexRoutes.some(prefix=>route.startsWith(prefix));
   const derived=`Explore ${title.replace(/\s*[–-]\s*Pure Divine Energy\s*$/i,'')} with Pure Divine Energy Healing Centre in Jaipur.`;
   const existingDescription=html.match(/<meta\b[^>]*\bname=["']description["'][^>]*\bcontent=(["'])(.*?)\1[^>]*>/i)?.[2];
@@ -62,7 +65,7 @@ function seoMarkup(html,route){
     additions.push(`<meta property="og:type" content="${route.startsWith('/blog/')&&route!=='/blog/'?'article':'website'}">`);
     additions.push(`<meta property="og:url" content="${canonical}">`);
     additions.push(`<meta property="og:site_name" content="Pure Divine Energy">`);
-    additions.push(`<meta property="og:image" content="${siteOrigin}/assets/pde/pure-divine-energy-logo.jpeg">`);
+    additions.push(`<meta property="og:image" content="${escapeAttribute(socialImage)}">`);
     additions.push('<meta name="twitter:card" content="summary_large_image">');
   }
   if(route==='/')additions.push(`<script type="application/ld+json">${JSON.stringify({
@@ -73,7 +76,7 @@ function seoMarkup(html,route){
     image:`${siteOrigin}/assets/pde/pure-divine-energy-logo.jpeg`,
     telephone:'+917691011395',
     email:'hello@puredivineenergy.com',
-    address:{'@type':'PostalAddress',streetAddress:'Bani Park',addressLocality:'Jaipur',addressRegion:'Rajasthan',addressCountry:'IN'}
+    address:{'@type':'PostalAddress',streetAddress:'Behind Hotel Teej, Bani Park',addressLocality:'Jaipur',addressRegion:'Rajasthan',addressCountry:'IN'}
   }).replace(/</g,'\\u003c')}</script>`);
   if(courseData[route]){
     const course=courseData[route];
@@ -86,7 +89,25 @@ function seoMarkup(html,route){
       offers:{'@type':'Offer',price:course.price,priceCurrency:'INR',url:canonical}
     }).replace(/</g,'\\u003c')}</script>`);
   }
-  if(route==='/faq/'){
+  if(route==='/about/')additions.push(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Jyotsana Jain',jobTitle:'Founder and Trainer',url:`${siteOrigin}/about/`,worksFor:{'@type':'Organization',name:'Pure Divine Energy Healing Centre',url:siteOrigin}}).replace(/</g,'\\u003c')}</script>`);
+  if(serviceData[route]){const service=serviceData[route];additions.push(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Service',name:service.name,description:service.description,url:canonical,provider:{'@type':'LocalBusiness',name:'Pure Divine Energy Healing Centre',url:siteOrigin}}).replace(/</g,'\\u003c')}</script>`)}
+  if(route.startsWith('/blog/')&&route!=='/blog/'&&!noIndex){
+    const modified=html.match(/<time datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
+    const image=html.match(/class="journal-post__image">\s*<img[^>]*src="([^"]+)"/)?.[1];
+    const blog={'@context':'https://schema.org','@type':'BlogPosting',headline:title,description,url:canonical,mainEntityOfPage:canonical,author:{'@type':'Organization',name:'Pure Divine Energy',url:siteOrigin},publisher:{'@type':'Organization',name:'Pure Divine Energy Healing Centre',url:siteOrigin}};
+    if(modified)blog.dateModified=modified;if(image)blog.image=new URL(image,siteOrigin).href;
+    additions.push(`<script type="application/ld+json">${JSON.stringify(blog).replace(/</g,'\\u003c')}</script>`);
+  }
+  if((serviceData[route]||courseData[route]||route.startsWith('/blog/'))&&!noIndex){
+    const label=stripTags(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||title);
+    const items=[{'@type':'ListItem',position:1,name:'Home',item:siteOrigin+'/'}];
+    if(route.startsWith('/blog/')&&route!=='/blog/')items.push({'@type':'ListItem',position:2,name:'Journal',item:siteOrigin+'/blog/'});
+    if(courseData[route])items.push({'@type':'ListItem',position:2,name:'Courses',item:siteOrigin+'/courses/'});
+    if(serviceData[route])items.push({'@type':'ListItem',position:2,name:'Services',item:siteOrigin+'/services/'});
+    items.push({'@type':'ListItem',position:items.length+1,name:label,item:canonical});
+    additions.push(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items}).replace(/</g,'\\u003c')}</script>`);
+  }
+  if(route==='/faq/'||serviceData[route]||courseData[route]){
     const faq=faqMarkup(html);
     if(faq)additions.push(`<script type="application/ld+json">${JSON.stringify(faq).replace(/</g,'\\u003c')}</script>`);
   }
@@ -112,7 +133,7 @@ const symbols=await Promise.all(iconNames.map(async name=>{
 await fs.writeFile(path.join(output,'assets','icons','pde-lucide.svg'),`<svg xmlns="http://www.w3.org/2000/svg">${symbols.join('')}</svg>`);
 // GitHub Pages reads this file to keep the configured custom domain on every deploy.
 try{await fs.copyFile(path.join(source,'CNAME'),path.join(output,'CNAME'))}catch(error){if(error.code!=='ENOENT')throw error}
-for(const file of ['robots.txt','sitemap.xml']){
+for(const file of ['robots.txt','sitemap.xml','llms.txt']){
   try{await fs.copyFile(path.join(source,file),path.join(output,file))}catch(error){if(error.code!=='ENOENT')throw error}
 }
 const files=await walk(path.join(source,'pages'));
@@ -122,11 +143,27 @@ for(const file of files){if(!file.endsWith('.html'))continue;
   for(const include of includes){html=html.replace(include[0],await fs.readFile(path.join(source,'partials',include[1]),'utf8'))}
   const relative=path.relative(path.join(source,'pages'),file);
   const route='/'+relative.split(path.sep).join('/').replace(/index\.html$/,'');
+  if(route==='/learn/package/ricky-grandmaster-full-course/'){
+    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reiki Grandmaster Course Moved | Pure Divine Energy</title><meta name="description" content="The Reiki Grandmaster Full Course has moved to its updated page."><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://puredivineenergy.com/learn/package/reiki-grandmaster-full-course/"><meta http-equiv="refresh" content="0; url=/learn/package/reiki-grandmaster-full-course/"></head><body><p>The course page has moved. <a href="/learn/package/reiki-grandmaster-full-course/">Continue to the Reiki Grandmaster Full Course</a>.</p></body></html>';
+  }
   if(pageTitles[route])html=html.replace(/<title>[\s\S]*?<\/title>/i,`<title>${escapeAttribute(pageTitles[route])}</title>`);
   // Retire the old post and archive pages while preserving their existing URLs.
   const bodyClass=html.match(/<body\b[^>]*\bclass=["']([^"']*)["']/i)?.[1]?.split(/\s+/)||[];
   if(bodyClass.includes('single-post')||/^\/(?:author|category)\//.test(route)||route.startsWith('/blog/page/')){
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Journal – Pure Divine Energy</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://puredivineenergy.com/blog/"><meta http-equiv="refresh" content="0; url=/blog/"></head><body><p>This article has been retired. <a href="/blog/">Visit the journal</a>.</p></body></html>';
+  }
+  if(courseData[route]){
+    const course=courseData[route];
+    const fee=Number(course.price).toLocaleString('en-IN');
+    const answer=`${course.name} is an online learning path from Pure Divine Energy Healing Centre. The listed course fee is ₹${fee}. It offers guided study and practical development; contact the centre to confirm prerequisites, course duration, scheduling and any available in-person options before enrolling.`;
+    const faq=`<section class="seo-course-faq"><h2>Questions about ${escapeAttribute(course.name)}</h2><details><summary>What is the course fee?</summary><p>The listed fee is ₹${fee}. Contact us to confirm current pricing.</p></details><details><summary>Is online learning available?</summary><p>The course page lists online spiritual guidance. Ask us about the learning format before enrolling.</p></details><details><summary>How long does the course take?</summary><p>Please contact the centre to confirm the current course duration and schedule.</p></details><p>Reiki and energy-healing education is complementary and does not replace medical training or healthcare.</p></section>`;
+    html=html.replace(/(<h1[^>]*>[\s\S]*?<\/h1>\s*<p[^>]*>[\s\S]*?<\/p>)/i,`$1<section class="seo-course-answer"><h2>What is this course?</h2><p>${escapeAttribute(answer)}</p></section>`).replace(/<h3>What’s Included<\/h3>/,'<h2>What does the course include?</h2>').replace(/<h3>Outcomes<\/h3>/,'<h2>What can learners explore?</h2>').replace('</main>',`${faq}</main>`);
+  }
+  if((serviceData[route]||courseData[route]||route.startsWith('/blog/'))&&!noIndexRoutes.some(prefix=>route.startsWith(prefix))){
+    const label=stripTags(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||'Page');
+    const parent=serviceData[route]?['/services/','Services']:courseData[route]?['/courses/','Courses']:route!=='/blog/'?['/blog/','Journal']:null;
+    const crumb=`<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a>${parent?` <span aria-hidden="true">/</span> <a href="${parent[0]}">${parent[1]}</a>`:''} <span aria-hidden="true">/</span> <span aria-current="page">${escapeAttribute(label)}</span></nav>`;
+    html=html.replace(/(<main\b[^>]*>)/i,`$1${crumb}`);
   }
   // Normalize existing same-site canonical URLs without changing their target path.
   html=html.replace(/<link\b[^>]*>/gi,tag=>{
@@ -154,6 +191,14 @@ for(const file of files){if(!file.endsWith('.html'))continue;
     return all;
   });
   html=html.replace(/(<li\b[^>]*class=")([^"]*)("[^>]*>\s*<a\b[^>]*aria-current="page"[^>]*>)/gi,'$1$2 current-menu-item$3');
+  // Keep the first main image eager; defer other images unless a template explicitly chose a loading strategy.
+  html=html.replace(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/i,(all,start,content,end)=>{
+    let seen=0;
+    return start+content.replace(/<img\b[^>]*>/gi,tag=>{
+      seen++;
+      return seen>1&&!/\b(?:loading|fetchpriority)\s*=/i.test(tag)?tag.replace(/<img\b/i,'<img loading="lazy" decoding="async"'):tag;
+    })+end;
+  });
   // Keep the shared interaction bundle fresh after each visual update without
   // requiring visitors to manually clear their browser cache.
   html=html.replace(/src=(["'])\/assets\/scripts\/frontend\.js(?:\?[^"']*)?\1/gi,'src="/assets/scripts/frontend.js?v=journal-visibility-20261224"');
@@ -162,10 +207,10 @@ for(const file of files){if(!file.endsWith('.html'))continue;
     const pattern=new RegExp(`<input\\b(?=[^>]*\\bid=["']${id}["'])(?![^>]*\\baria-label=)`, 'gi');
     html=html.replace(pattern,`<input aria-label="${label}"`);
   }
-  html=html.replace(/href=(["'])\/assets\/styles\/frontend\.css(?:\?[^"']*)?\1/gi,'href="/assets/styles/frontend.css?v=section-spacing-20261223"');
+  html=html.replace(/href=(["'])\/assets\/styles\/frontend\.css(?:\?[^"']*)?\1/gi,'href="/assets/styles/frontend.css?v=seo-performance-20261226"');
   html=html.replace(/href=(["'])\/assets\/styles\/journal\.css(?:\?[^"']*)?\1/gi,'href="/assets/styles/journal.css?v=reading-room-20261224"');
   html=html.replace(/src=(["'])\/assets\/scripts\/journal-search\.js(?:\?[^"']*)?\1/gi,'src="/assets/scripts/journal-search.js?v=reading-room-20261224"');
-  html=html.replace('</head>',`<link rel="stylesheet" href="/assets/styles/design-refresh.css?v=compact-journal-20261224">\n<link rel="stylesheet" href="/assets/styles/mobile.css?v=20261217">\n${seoMarkup(html,route)}\n<meta name="site-base" content="${base}">\n</head>`);
+  html=html.replace('</head>',`<link rel="stylesheet" href="/assets/styles/design-refresh.css?v=seo-20261226">\n<link rel="stylesheet" href="/assets/styles/mobile.css?v=20261217">\n${seoMarkup(html,route)}\n<meta name="site-base" content="${base}">\n</head>`);
   if(!html.includes('data-pde-tracking'))html=html.replace('</body>','<script type="module" src="/assets/scripts/tracking.js" data-pde-tracking></script>\n<script type="module" src="/assets/scripts/icons.js?v=2" data-pde-icons></script>\n</body>');
   html=html.replace(/(<body\b[\s\S]*?<\/body>)/i,body=>body.split(/(<[^>]+>)/).map(part=>part.startsWith('<')?part:part.replaceAll('💫','<img class="emoji" draggable="false" role="img" alt="💫" src="/assets/icons/sparkle.svg">')).join(''));
   const destination=path.join(output,relative);

@@ -1,0 +1,26 @@
+{
+  "/services/reiki-healing/": {
+    "name": "Reiki Healing Session",
+    "description": "Reiki healing is a complementary wellness practice using gentle hand positions or hands held above the body. Pure Divine Energy offers Reiki guidance from Jaipur and lists distance support; ask the centre which format is available for you. Discuss the session fee and duration before booking."
+  },
+  "/services/chakra-balancing/": {
+    "name": "Chakra Balancing Session",
+    "description": "Chakra balancing is a guided wellness session based on traditional energy-centre concepts. Pure Divine Energy offers this as personal guidance for people interested in balance and reflection. Contact the Jaipur centre to discuss the format, current fee and session duration before making an appointment."
+  },
+  "/services/crystal-healing/": {
+    "name": "Crystal Healing Session",
+    "description": "Crystal healing is a complementary wellness practice that uses crystals within a guided session. Pure Divine Energy lists crystal healing as a gentle personal support option. Ask the Jaipur centre about the available session format, fee and duration, and whether it suits your preferences."
+  },
+  "/services/emotional-release-support/": {
+    "name": "Emotional Release Support",
+    "description": "Emotional release support is a personal wellness session offered by Pure Divine Energy for people seeking a calm space for reflection. Contact the Jaipur centre to discuss what the session involves, the available format, the fee and duration, and whether another kind of support may be appropriate."
+  },
+  "/services/meditation-guidance/": {
+    "name": "Meditation Guidance",
+    "description": "Meditation guidance at Pure Divine Energy offers a space to explore breath, awareness and stillness practices. The Jaipur centre can explain the available session format and help you decide whether this guidance fits your needs. Contact the team for current fees and duration."
+  },
+  "/services/spiritual-consultation/": {
+    "name": "Spiritual Consultation",
+    "description": "A spiritual consultation with Pure Divine Energy is a personal conversation about your questions and the guidance or learning options you are considering. Contact the Jaipur centre to discuss the session format, availability, current fee and duration before booking your consultation."
+  }
+}

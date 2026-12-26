@@ -10,6 +10,9 @@ http.createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,'http://localhost');let pathname=decodeURIComponent(url.pathname);
     if(base!=='/'){if(!pathname.startsWith(base)){res.writeHead(404);res.end('Page not found');return}pathname=pathname.slice(base.length-1)}
+    if(pathname==='/learn/package/ricky-grandmaster-full-course'||pathname==='/learn/package/ricky-grandmaster-full-course/'){
+      res.writeHead(301,{'Location':`${base}learn/package/reiki-grandmaster-full-course/${url.search}`});res.end();return;
+    }
     let file=path.resolve(root,'.'+pathname);
     if((!file.startsWith(root+path.sep)&&file!==root)||pathname.split('/').some(part=>part.startsWith('.')&&part!=='.nojekyll'))throw Error('Invalid path');
     if((await fs.stat(file)).isDirectory())file=path.join(file,'index.html');
