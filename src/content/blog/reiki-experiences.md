@@ -603,6 +603,6 @@ Take time to understand the available options and choose a wellness or learning 
 
 ## About the Author
 
-**Jyotsana Jain** — Founder and Trainer at **Pure Divine Energy Healing Centre**, Jaipur. She works in Reiki healing, spiritual wellness, meditation, chakra balancing, and holistic healing practices. Through personal guidance, healing sessions, and structured learning programmes, she aims to provide a supportive space for individuals exploring Reiki, self-awareness, and spiritual growth.
+**Jyotsana Jain** — Jaipur-based Founder and Trainer at **Pure Divine Energy Healing Centre**. She works in Reiki healing, spiritual wellness, meditation, chakra balancing, and holistic healing practices. Through personal guidance, healing sessions, and structured learning programmes, she aims to provide a supportive space for individuals exploring Reiki, self-awareness, and spiritual growth.
 
 Learn more about [Jyotsana Jain and Pure Divine Energy](https://puredivineenergy.com/about/).

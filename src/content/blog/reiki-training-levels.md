@@ -291,7 +291,7 @@ If you are interested in beginning or continuing your Reiki learning journey, ex
 
 Continue learning about Reiki and holistic wellness:
 
-- [Visit Pure Divine Energy Healing Centre](https://puredivineenergy.com/)
+- [Explore Pure Divine Energy Healing Centre](https://puredivineenergy.com/)
 
 - [Explore Reiki Courses](https://puredivineenergy.com/courses/)
 
@@ -299,7 +299,7 @@ Continue learning about Reiki and holistic wellness:
 
 ## About the Author
 
-Jyotsana Jain — Founder and Trainer at Pure Divine Energy Healing Centre, Jaipur. She works in Reiki healing, spiritual wellness, meditation, chakra balancing, and holistic healing practices. Through personal guidance, healing sessions, and structured learning programmes, she aims to provide a supportive space for individuals exploring Reiki, self-awareness, and spiritual growth.
+Jyotsana Jain — Jaipur-based Founder and Trainer at Pure Divine Energy Healing Centre. She works in Reiki healing, spiritual wellness, meditation, chakra balancing, and holistic healing practices. Through personal guidance, healing sessions, and structured learning programmes, she aims to provide a supportive space for individuals exploring Reiki, self-awareness, and spiritual growth.
 
 Learn more about [Jyotsana Jain](https://puredivineenergy.com/about/).
 

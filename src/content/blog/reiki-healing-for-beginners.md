@@ -142,7 +142,7 @@ Starting something new can feel easier when you understand what to expect. Reiki
 
 Continue exploring Reiki and holistic wellness:
 
-- [Visit Pure Divine Energy Healing Centre](/)
+- [Explore Pure Divine Energy Healing Centre](/)
 - [Explore Reiki and wellness services](/services/)
 - [Discover Reiki courses](/courses/)
 
@@ -153,4 +153,4 @@ Continue exploring Reiki and holistic wellness:
 
 ## About the Author
 
-Jyotsana Jain is the founder and trainer at Pure Divine Energy Healing Centre in Jaipur. She works in Reiki, spiritual wellness, meditation, chakra balancing and holistic healing practices. [Learn more about Jyotsana](/about/).
+Jyotsana Jain is the Jaipur-based founder and trainer at Pure Divine Energy Healing Centre. She works in Reiki, spiritual wellness, meditation, chakra balancing and holistic healing practices. [Learn more about Jyotsana](/about/).

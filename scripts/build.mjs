@@ -6,11 +6,11 @@ const output=path.join(project,process.env.OUTPUT_DIR||'dist');
 const siteOrigin='https://puredivineenergy.com';
 const serviceData=JSON.parse(await fs.readFile(path.join(source,'content','service-data.json'),'utf8'));
 const pageDescriptions={
-  '/':'Pure Divine Energy Healing Centre in Jaipur offers Reiki learning, spiritual guidance and supportive wellness sessions with Jyotsana Jain.',
-  '/about/':'Learn about Pure Divine Energy Healing Centre, Jyotsana Jain and the centre’s approach to Reiki learning and spiritual guidance in Jaipur.',
-  '/services/':'Explore Reiki healing, chakra balancing, spiritual guidance and distance-support services from Pure Divine Energy in Jaipur.',
-  '/courses/':'Explore Reiki Level 1 to Grandmaster and Colour Prana healing courses with Pure Divine Energy Healing Centre in Jaipur.',
-  '/contact/':'Contact Pure Divine Energy Healing Centre in Jaipur for guidance about services, courses and session enquiries.',
+  '/':'Explore online Reiki healing and courses with Jaipur-based founder Jyotsana Jain at Pure Divine Energy.',
+  '/about/':'Meet Jaipur-based founder Jyotsana Jain and explore Pure Divine Energy’s approach to online Reiki learning and guidance.',
+  '/services/':'Explore Reiki, chakra balancing, spiritual guidance and distance support with Pure Divine Energy.',
+  '/courses/':'Explore online Reiki Level 1 to Grandmaster and Colour Prana courses with Pure Divine Energy.',
+  '/contact/':'Contact Pure Divine Energy for online Reiki sessions, course guidance and enquiries.',
   '/book-session/':'Send a session enquiry to Pure Divine Energy Healing Centre and share the support or course guidance you are looking for.',
   '/faq/':'Find clear answers about Pure Divine Energy services, courses, enquiries and learning paths.',
   '/learn/':'Browse published Reiki and energy-healing learning paths from Pure Divine Energy.',
@@ -20,10 +20,10 @@ const pageDescriptions={
   '/disclaimer/':'Read the Pure Divine Energy wellness and website disclaimer.'
 };
 const pageTitles={
-  '/':'Reiki Healing & Courses in Jaipur | Pure Divine Energy',
+  '/':'Online Reiki Healing & Courses with Jyotsana Jain | Pure Divine Energy',
   '/about/':'About Jyotsana Jain | Pure Divine Energy',
   '/services/':'Reiki & Wellness Services | Pure Divine Energy',
-  '/contact/':'Contact Pure Divine Energy | Jaipur Reiki Centre',
+  '/contact/':'Contact Pure Divine Energy | Online Reiki Enquiries',
   '/faq/':'Reiki & Course FAQs | Pure Divine Energy',
   '/blog/':'Reiki & Wellbeing Journal | Pure Divine Energy'
 };
@@ -52,7 +52,7 @@ function seoMarkup(html,route){
   const articleImage=html.match(/class="journal-post__image">\s*<img[^>]*src="([^"]+)"/)?.[1];
   const socialImage=articleImage?new URL(articleImage,siteOrigin).href:`${siteOrigin}/assets/pde/pure-divine-energy-logo.jpeg`;
   const noIndex=noIndexRoutes.some(prefix=>route.startsWith(prefix));
-  const derived=`Explore ${title.replace(/\s*[–-]\s*Pure Divine Energy\s*$/i,'')} with Pure Divine Energy Healing Centre in Jaipur.`;
+  const derived=`Explore ${title.replace(/\s*[–-]\s*Pure Divine Energy\s*$/i,'')} with Pure Divine Energy Healing Centre.`;
   const existingDescription=html.match(/<meta\b[^>]*\bname=["']description["'][^>]*\bcontent=(["'])(.*?)\1[^>]*>/i)?.[2];
   const description=existingDescription?stripTags(existingDescription).replaceAll('&quot;','"').replaceAll('&#39;',"'"):pageDescriptions[route]||derived;
   const additions=[];
@@ -70,13 +70,14 @@ function seoMarkup(html,route){
   }
   if(route==='/')additions.push(`<script type="application/ld+json">${JSON.stringify({
     '@context':'https://schema.org',
-    '@type':'LocalBusiness',
+    '@type':'Organization',
     name:'Pure Divine Energy Healing Centre',
     url:siteOrigin,
     image:`${siteOrigin}/assets/pde/pure-divine-energy-logo.jpeg`,
     telephone:'+917691011395',
     email:'hello@puredivineenergy.com',
-    address:{'@type':'PostalAddress',streetAddress:'Behind Hotel Teej, Bani Park',addressLocality:'Jaipur',addressRegion:'Rajasthan',addressCountry:'IN'}
+    areaServed:{'@type':'Country',name:'India'},
+    founder:{'@type':'Person',name:'Jyotsana Jain',jobTitle:'Founder and Trainer',url:`${siteOrigin}/about/`}
   }).replace(/</g,'\\u003c')}</script>`);
   if(courseData[route]){
     const course=courseData[route];
@@ -90,7 +91,7 @@ function seoMarkup(html,route){
     }).replace(/</g,'\\u003c')}</script>`);
   }
   if(route==='/about/')additions.push(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Jyotsana Jain',jobTitle:'Founder and Trainer',url:`${siteOrigin}/about/`,worksFor:{'@type':'Organization',name:'Pure Divine Energy Healing Centre',url:siteOrigin}}).replace(/</g,'\\u003c')}</script>`);
-  if(serviceData[route]){const service=serviceData[route];additions.push(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Service',name:service.name,description:service.description,url:canonical,provider:{'@type':'LocalBusiness',name:'Pure Divine Energy Healing Centre',url:siteOrigin}}).replace(/</g,'\\u003c')}</script>`)}
+  if(serviceData[route]){const service=serviceData[route];additions.push(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Service',name:service.name,description:service.description,url:canonical,provider:{'@type':'Organization',name:'Pure Divine Energy Healing Centre',url:siteOrigin}}).replace(/</g,'\\u003c')}</script>`)}
   if(route.startsWith('/blog/')&&route!=='/blog/'&&!noIndex){
     const modified=html.match(/<time datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
     const image=html.match(/class="journal-post__image">\s*<img[^>]*src="([^"]+)"/)?.[1];
@@ -155,9 +156,10 @@ for(const file of files){if(!file.endsWith('.html'))continue;
   if(courseData[route]){
     const course=courseData[route];
     const fee=Number(course.price).toLocaleString('en-IN');
-    const answer=`${course.name} is an online learning path from Pure Divine Energy Healing Centre. The listed course fee is ₹${fee}. It offers guided study and practical development; contact the centre to confirm prerequisites, course duration, scheduling and any available in-person options before enrolling.`;
-    const faq=`<section class="seo-course-faq"><h2>Questions about ${escapeAttribute(course.name)}</h2><details><summary>What is the course fee?</summary><p>The listed fee is ₹${fee}. Contact us to confirm current pricing.</p></details><details><summary>Is online learning available?</summary><p>The course page lists online spiritual guidance. Ask us about the learning format before enrolling.</p></details><details><summary>How long does the course take?</summary><p>Please contact the centre to confirm the current course duration and schedule.</p></details><p>Reiki and energy-healing education is complementary and does not replace medical training or healthcare.</p></section>`;
-    html=html.replace(/(<h1[^>]*>[\s\S]*?<\/h1>\s*<p[^>]*>[\s\S]*?<\/p>)/i,`$1<section class="seo-course-answer"><h2>What is this course?</h2><p>${escapeAttribute(answer)}</p></section>`).replace(/<h3>What’s Included<\/h3>/,'<h2>What does the course include?</h2>').replace(/<h3>Outcomes<\/h3>/,'<h2>What can learners explore?</h2>').replace('</main>',`${faq}</main>`);
+    const answer=`${course.name} is an online learning path from Pure Divine Energy Healing Centre. The listed course fee is ₹${fee}. It offers guided study and practical development; contact the team to confirm prerequisites, course duration and scheduling before enrolling.`;
+    const trust=`<section class="seo-course-faq"><h2>Course information and trust</h2><p>Review the <a href="/#student-certificates">course certificate examples</a> and <a href="/#recognition-title">founder’s awards and recognition</a>. Certificate requirements vary; ask the team for details. Read our <a href="/refund-policy/">refund policy</a> before enrolling.</p></section>`;
+    const faq=`<section class="seo-course-faq"><h2>Questions about ${escapeAttribute(course.name)}</h2><details><summary>What is the course fee?</summary><p>The listed fee is ₹${fee}. Contact us to confirm current pricing.</p></details><details><summary>Is online learning available?</summary><p>The course page lists online spiritual guidance. Ask us about the learning format before enrolling.</p></details><details><summary>How long does the course take?</summary><p>Please contact the team to confirm the current course duration and schedule.</p></details><p>Reiki and energy-healing education is complementary and does not replace medical training or healthcare.</p></section>`;
+    html=html.replace(/(<h1[^>]*>[\s\S]*?<\/h1>\s*<p[^>]*>[\s\S]*?<\/p>)/i,`$1<section class="seo-course-answer"><h2>What is this course?</h2><p>${escapeAttribute(answer)}</p></section>`).replace(/<h3>What’s Included<\/h3>/,'<h2>What does the course include?</h2>').replace(/<h3>Outcomes<\/h3>/,'<h2>What can learners explore?</h2>').replace('</main>',`${trust}${faq}</main>`);
   }
   if((serviceData[route]||courseData[route]||route.startsWith('/blog/'))&&!noIndexRoutes.some(prefix=>route.startsWith(prefix))){
     const label=stripTags(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||'Page');
@@ -210,7 +212,7 @@ for(const file of files){if(!file.endsWith('.html'))continue;
   html=html.replace(/href=(["'])\/assets\/styles\/frontend\.css(?:\?[^"']*)?\1/gi,'href="/assets/styles/frontend.css?v=seo-performance-20261226"');
   html=html.replace(/href=(["'])\/assets\/styles\/journal\.css(?:\?[^"']*)?\1/gi,'href="/assets/styles/journal.css?v=reading-room-20261224"');
   html=html.replace(/src=(["'])\/assets\/scripts\/journal-search\.js(?:\?[^"']*)?\1/gi,'src="/assets/scripts/journal-search.js?v=reading-room-20261224"');
-  html=html.replace('</head>',`<link rel="stylesheet" href="/assets/styles/design-refresh.css?v=seo-20261226">\n<link rel="stylesheet" href="/assets/styles/mobile.css?v=20261217">\n${seoMarkup(html,route)}\n<meta name="site-base" content="${base}">\n</head>`);
+  html=html.replace('</head>',`<link rel="stylesheet" href="/assets/styles/design-refresh.css?v=online-20261226">\n<link rel="stylesheet" href="/assets/styles/mobile.css?v=20261217">\n${seoMarkup(html,route)}\n<meta name="site-base" content="${base}">\n</head>`);
   if(!html.includes('data-pde-tracking'))html=html.replace('</body>','<script type="module" src="/assets/scripts/tracking.js" data-pde-tracking></script>\n<script type="module" src="/assets/scripts/icons.js?v=2" data-pde-icons></script>\n</body>');
   html=html.replace(/(<body\b[\s\S]*?<\/body>)/i,body=>body.split(/(<[^>]+>)/).map(part=>part.startsWith('<')?part:part.replaceAll('💫','<img class="emoji" draggable="false" role="img" alt="💫" src="/assets/icons/sparkle.svg">')).join(''));
   const destination=path.join(output,relative);

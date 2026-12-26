@@ -261,7 +261,7 @@ Approach Reiki with an open mind, realistic expectations and a commitment to pro
 
 Interested in learning more about Reiki and holistic wellness?
 
-- Visit [Pure Divine Energy Healing Centre](https://puredivineenergy.com/) to explore its approach to Reiki and spiritual wellness.
+- Explore [Pure Divine Energy Healing Centre](https://puredivineenergy.com/) to explore its approach to Reiki and spiritual wellness.
 
 - Explore available [Reiki services](https://puredivineenergy.com/services/).
 
@@ -271,7 +271,7 @@ Interested in learning more about Reiki and holistic wellness?
 
 ## About the Author
 
-Jyotsana Jain — Founder and Trainer at [Pure Divine Energy Healing Centre](https://puredivineenergy.com/), Jaipur. She works in Reiki healing, spiritual wellness, meditation, chakra balancing, and holistic healing practices. Through personal guidance, healing sessions, and structured learning programmes, she aims to provide a supportive space for individuals exploring Reiki, self-awareness, and spiritual growth.
+Jyotsana Jain — Jaipur-based Founder and Trainer at [Pure Divine Energy Healing Centre](https://puredivineenergy.com/). She works in Reiki healing, spiritual wellness, meditation, chakra balancing, and holistic healing practices. Through personal guidance, healing sessions, and structured learning programmes, she aims to provide a supportive space for individuals exploring Reiki, self-awareness, and spiritual growth.
 
 ## Sources and References
 
