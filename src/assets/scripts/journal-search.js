@@ -3,6 +3,7 @@ const category = document.querySelector('#journal-category');
 const cards = [...document.querySelectorAll('.journal-card')];
 const empty = document.querySelector('.journal-empty');
 const results = document.querySelector('.journal-results');
+const reset = document.querySelector('#journal-reset');
 
 function filterArticles() {
   const query = search.value.trim().toLocaleLowerCase();
@@ -18,5 +19,11 @@ function filterArticles() {
 }
 search.addEventListener('input', filterArticles);
 category.addEventListener('change', filterArticles);
+reset?.addEventListener('click', () => {
+  search.value = '';
+  category.value = '';
+  filterArticles();
+  search.focus();
+});
 filterArticles();
 window.addEventListener('pageshow', filterArticles);

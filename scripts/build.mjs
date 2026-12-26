@@ -157,9 +157,14 @@ for(const file of files){if(!file.endsWith('.html'))continue;
   // Keep the shared interaction bundle fresh after each visual update without
   // requiring visitors to manually clear their browser cache.
   html=html.replace(/src=(["'])\/assets\/scripts\/frontend\.js(?:\?[^"']*)?\1/gi,'src="/assets/scripts/frontend.js?v=journal-visibility-20261224"');
+  // The shared chat fields appear in several page templates; name them for assistive technology.
+  for(const [id,label] of [['pde-lead-name','Your name'],['pde-lead-email','Your email'],['pde-lead-phone','Your phone number'],['pde-chat-input','Your message']]){
+    const pattern=new RegExp(`<input\\b(?=[^>]*\\bid=["']${id}["'])(?![^>]*\\baria-label=)`, 'gi');
+    html=html.replace(pattern,`<input aria-label="${label}"`);
+  }
   html=html.replace(/href=(["'])\/assets\/styles\/frontend\.css(?:\?[^"']*)?\1/gi,'href="/assets/styles/frontend.css?v=section-spacing-20261223"');
-  html=html.replace(/href=(["'])\/assets\/styles\/journal\.css(?:\?[^"']*)?\1/gi,'href="/assets/styles/journal.css?v=compact-journal-20261224"');
-  html=html.replace(/src=(["'])\/assets\/scripts\/journal-search\.js(?:\?[^"']*)?\1/gi,'src="/assets/scripts/journal-search.js?v=compact-journal-20261224"');
+  html=html.replace(/href=(["'])\/assets\/styles\/journal\.css(?:\?[^"']*)?\1/gi,'href="/assets/styles/journal.css?v=reading-room-20261224"');
+  html=html.replace(/src=(["'])\/assets\/scripts\/journal-search\.js(?:\?[^"']*)?\1/gi,'src="/assets/scripts/journal-search.js?v=reading-room-20261224"');
   html=html.replace('</head>',`<link rel="stylesheet" href="/assets/styles/design-refresh.css?v=compact-journal-20261224">\n<link rel="stylesheet" href="/assets/styles/mobile.css?v=20261217">\n${seoMarkup(html,route)}\n<meta name="site-base" content="${base}">\n</head>`);
   if(!html.includes('data-pde-tracking'))html=html.replace('</body>','<script type="module" src="/assets/scripts/tracking.js" data-pde-tracking></script>\n<script type="module" src="/assets/scripts/icons.js?v=2" data-pde-icons></script>\n</body>');
   html=html.replace(/(<body\b[\s\S]*?<\/body>)/i,body=>body.split(/(<[^>]+>)/).map(part=>part.startsWith('<')?part:part.replaceAll('💫','<img class="emoji" draggable="false" role="img" alt="💫" src="/assets/icons/sparkle.svg">')).join(''));
