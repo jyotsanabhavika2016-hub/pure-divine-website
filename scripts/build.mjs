@@ -20,7 +20,7 @@ const pageDescriptions={
   '/disclaimer/':'Read the Pure Divine Energy wellness and website disclaimer.'
 };
 const pageTitles={
-  '/':'Online Reiki Healing & Courses with Jyotsana Jain | Pure Divine Energy',
+  '/':'Online Reiki with Jyotsana Jain | Pure Divine Energy',
   '/about/':'About Jyotsana Jain | Pure Divine Energy',
   '/services/':'Reiki & Wellness Services | Pure Divine Energy',
   '/contact/':'Contact Pure Divine Energy | Online Reiki Enquiries',
