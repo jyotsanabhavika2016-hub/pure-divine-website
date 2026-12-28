@@ -6,7 +6,7 @@ const output=path.join(project,process.env.OUTPUT_DIR||'dist');
 const siteOrigin='https://puredivineenergy.com';
 const serviceData=JSON.parse(await fs.readFile(path.join(source,'content','service-data.json'),'utf8'));
 const pageDescriptions={
-  '/':'Explore online Reiki healing and courses with Jaipur-based founder Jyotsana Jain at Pure Divine Energy.',
+  '/':'Explore online Reiki healing sessions and courses with Jyotsana Jain. Find guided learning paths and enquire about distance support across India.',
   '/about/':'Meet Jaipur-based founder Jyotsana Jain and explore Pure Divine Energy’s approach to online Reiki learning and guidance.',
   '/services/':'Explore Reiki, chakra balancing, spiritual guidance and distance support with Pure Divine Energy.',
   '/courses/':'Explore online Reiki Level 1 to Grandmaster and Colour Prana courses with Pure Divine Energy.',
